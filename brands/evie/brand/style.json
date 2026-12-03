@@ -1,0 +1,40 @@
+{
+  "name": "EVIE",
+  "canvas": {"w": 1080, "h": 1920, "fps": 30},
+  "palette": {
+    "evie_pink": "#FF4FA3",
+    "ink": "#111111",
+    "white": "#FFFFFF",
+    "cat_ginger": "#FFB347",
+    "cream": "#FFF3E6"
+  },
+  "fonts": {
+    "caption": "fonts/Inter-ExtraBold.otf",
+    "display": "fonts/Inter-Black.otf"
+  },
+  "caption": {
+    "size": 70,
+    "border": 8,
+    "line_spacing": 14,
+    "y": 1260,
+    "max_chars_per_line": 22,
+    "voices": {
+      "main": {"fill": "white", "border": "ink"},
+      "cat":  {"fill": "cat_ginger", "border": "ink"},
+      "evie": {"fill": "evie_pink", "border": "white"}
+    }
+  },
+  "badge": {"y": 210, "size": 46, "fill": "evie_pink", "text": "white"},
+  "rubrics": {
+    "funny":   "FUNNY EVIE",
+    "cats":    "EVIE vs CATS",
+    "growing": "GROWING UP",
+    "pov":     "POV: EVIE",
+    "drama":   "DOG DRAMA",
+    "chaos":   "DAILY CHAOS",
+    "cute":    "CUTE MOMENT"
+  },
+  "endcard": {"duration": 0.8, "text": "Камера: всё.", "bg": "ink"},
+  "loudness": {"I": -14, "TP": -1.5, "LRA": 11},
+  "safe_zone": {"top": 180, "bottom": 400, "right": 140}
+}
