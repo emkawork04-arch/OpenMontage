@@ -1,0 +1,239 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "sfxGain": 0.35,
+ "scenes": [
+  {
+   "typeLabels": false,
+   "mediaType": "video",
+   "mediaPosition": "50% 40%",
+   "mediaZoomFrom": 1,
+   "mediaZoom": 1.06,
+   "cutoutHeight": 1000,
+   "cutoutX": 0,
+   "cutoutAlign": "bottom",
+   "mediaTop": 806,
+   "heroFont": "display",
+   "heroSize": 240,
+   "heroTop": 640,
+   "topBgColor": "#F2EADF",
+   "heroColor": "#E0241B",
+   "bottomStripeColor": "#E0241B",
+   "showStripe": false,
+   "punchTop": 1400,
+   "punchDelay": 10,
+   "punchStyle": "plate",
+   "punchSize": 88,
+   "punchAccentColor": "#FFD23F",
+   "footnoteFrame": 40,
+   "zineColor": "#FF4FA3",
+   "zineShadowColor": "#C2186F",
+   "zineBg": "#2E7BF0",
+   "zineTop": 200,
+   "hearts": true,
+   "polaroid": false,
+   "polaroidTop": 600,
+   "polaroidTilt": -3,
+   "bigTop": 250,
+   "bigSize": 230,
+   "bigColor": "#FFFFFF",
+   "bigAccentLine": -1,
+   "bigAccentColor": "#FFD23F",
+   "bigAnim": "slam",
+   "flash": false,
+   "memeBarH": 560,
+   "memeSize": 76,
+   "memeTop": 180,
+   "memeInk": "dark",
+   "bgColor": "#F2EADF",
+   "uiKind": "receipt",
+   "uiTop": 420,
+   "uiEnter": true,
+   "uiLines": [
+    {
+     "t": "1x beer",
+     "at": 14
+    },
+    {
+     "t": "1x beer",
+     "at": 23
+    },
+    {
+     "t": "1x beer",
+     "at": 32
+    },
+    {
+     "t": "6x tequila shots",
+     "at": 41
+    },
+    {
+     "t": "1x \"whatever he's having\"",
+     "at": 50
+    },
+    {
+     "t": "2x mojito (no mint)",
+     "at": 59
+    },
+    {
+     "t": "1x water (ignored)",
+     "at": 68
+    },
+    {
+     "t": "1x tequila \"for the road\"",
+     "at": 77
+    },
+    {
+     "t": "  ...for the road (2)",
+     "at": 86
+    },
+    {
+     "t": "NOTE: split 9 ways",
+     "at": 105,
+     "c": "#E0241B"
+    }
+   ],
+   "sprayColor": "#FF4FA3",
+   "barcodeText": "EVIE",
+   "sfx": [
+    {
+     "src": "sfx/toon_pop.wav",
+     "frame": 0,
+     "volume": 0.6
+    },
+    {
+     "src": "sfx/tech_mouse_click.wav",
+     "frame": 14,
+     "volume": 0.45
+    },
+    {
+     "src": "sfx/tech_mouse_click.wav",
+     "frame": 23,
+     "volume": 0.45
+    },
+    {
+     "src": "sfx/tech_mouse_click.wav",
+     "frame": 32,
+     "volume": 0.45
+    },
+    {
+     "src": "sfx/tech_mouse_click.wav",
+     "frame": 41,
+     "volume": 0.45
+    },
+    {
+     "src": "sfx/tech_mouse_click.wav",
+     "frame": 50,
+     "volume": 0.45
+    },
+    {
+     "src": "sfx/tech_mouse_click.wav",
+     "frame": 59,
+     "volume": 0.45
+    },
+    {
+     "src": "sfx/tech_mouse_click.wav",
+     "frame": 68,
+     "volume": 0.45
+    },
+    {
+     "src": "sfx/tech_mouse_click.wav",
+     "frame": 77,
+     "volume": 0.45
+    },
+    {
+     "src": "sfx/tech_mouse_click.wav",
+     "frame": 86,
+     "volume": 0.45
+    },
+    {
+     "src": "sfx/meme_podozrenie.wav",
+     "frame": 105,
+     "volume": 0.55
+    }
+   ],
+   "preset": "full",
+   "id": "ticket",
+   "durationInFrames": 150,
+   "uiTitle": "TAB · TABLE 7",
+   "memeText": "Table 7: “We'll just have\none drink tonight”"
+  },
+  {
+   "typeLabels": false,
+   "mediaType": "video",
+   "mediaPosition": "50% 40%",
+   "mediaZoomFrom": 1,
+   "mediaZoom": 1.12,
+   "cutoutHeight": 1000,
+   "cutoutX": 0,
+   "cutoutAlign": "bottom",
+   "mediaTop": 806,
+   "heroFont": "display",
+   "heroSize": 240,
+   "heroTop": 640,
+   "topBgColor": "#F2EADF",
+   "heroColor": "#E0241B",
+   "bottomStripeColor": "#E0241B",
+   "showStripe": false,
+   "punchTop": 1400,
+   "punchDelay": 10,
+   "punchStyle": "plate",
+   "punchSize": 88,
+   "punchAccentColor": "#FFD23F",
+   "footnoteFrame": 40,
+   "zineColor": "#FF4FA3",
+   "zineShadowColor": "#C2186F",
+   "zineBg": "#2E7BF0",
+   "zineTop": 200,
+   "hearts": true,
+   "polaroid": false,
+   "polaroidTop": 600,
+   "polaroidTilt": -3,
+   "bigTop": 250,
+   "bigSize": 230,
+   "bigColor": "#FFFFFF",
+   "bigAccentLine": -1,
+   "bigAccentColor": "#FFD23F",
+   "bigAnim": "slam",
+   "flash": true,
+   "memeBarH": 560,
+   "memeSize": 92,
+   "memeTop": 1420,
+   "memeInk": "light",
+   "bgColor": "#000000",
+   "uiKind": "none",
+   "uiTop": 1080,
+   "uiEnter": true,
+   "uiLines": [],
+   "sprayColor": "#FF4FA3",
+   "barcodeText": "EVIE",
+   "sfx": [
+    {
+     "src": "sfx/trans_flash.wav",
+     "frame": 0,
+     "volume": 0.6
+    },
+    {
+     "src": "sfx/meme_bass.wav",
+     "frame": 2,
+     "volume": 0.7
+    },
+    {
+     "src": "sfx/toon_blink.wav",
+     "frame": 12,
+     "volume": 0.6
+    },
+    {
+     "src": "sfx/meme_podozrenie.wav",
+     "frame": 40,
+     "volume": 0.45
+    }
+   ],
+   "preset": "full",
+   "id": "reveal",
+   "durationInFrames": 93,
+   "mediaSrc": "media/memes_en/bartender.mp4",
+   "memeText": "The bartender\nat 2 AM:"
+  }
+ ]
+}

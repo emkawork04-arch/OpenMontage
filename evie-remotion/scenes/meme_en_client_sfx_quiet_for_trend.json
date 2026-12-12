@@ -1,0 +1,230 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "sfxGain": 0.35,
+ "scenes": [
+  {
+   "typeLabels": false,
+   "mediaType": "video",
+   "mediaPosition": "50% 40%",
+   "mediaZoomFrom": 1,
+   "mediaZoom": 1.06,
+   "cutoutHeight": 1000,
+   "cutoutX": 0,
+   "cutoutAlign": "bottom",
+   "mediaTop": 806,
+   "heroFont": "display",
+   "heroSize": 240,
+   "heroTop": 640,
+   "topBgColor": "#F2EADF",
+   "heroColor": "#E0241B",
+   "bottomStripeColor": "#E0241B",
+   "showStripe": false,
+   "punchTop": 1400,
+   "punchDelay": 10,
+   "punchStyle": "plate",
+   "punchSize": 88,
+   "punchAccentColor": "#FFD23F",
+   "footnoteFrame": 40,
+   "zineColor": "#FF4FA3",
+   "zineShadowColor": "#C2186F",
+   "zineBg": "#2E7BF0",
+   "zineTop": 200,
+   "hearts": true,
+   "polaroid": false,
+   "polaroidTop": 600,
+   "polaroidTilt": -3,
+   "bigTop": 250,
+   "bigSize": 230,
+   "bigColor": "#FFFFFF",
+   "bigAccentLine": -1,
+   "bigAccentColor": "#FFD23F",
+   "bigAnim": "slam",
+   "flash": false,
+   "memeBarH": 560,
+   "memeSize": 76,
+   "memeTop": 180,
+   "memeInk": "dark",
+   "bgColor": "#F2EADF",
+   "uiKind": "receipt",
+   "uiTop": 420,
+   "uiEnter": true,
+   "uiLines": [
+    {
+     "t": "- make the logo bigger",
+     "at": 14
+    },
+    {
+     "t": "- but also smaller",
+     "at": 23
+    },
+    {
+     "t": "- add AI",
+     "at": 32
+    },
+    {
+     "t": "- make it pop",
+     "at": 41
+    },
+    {
+     "t": "- dark mode, but brighter",
+     "at": 50
+    },
+    {
+     "t": "- must work on IE6",
+     "at": 59
+    },
+    {
+     "t": "- copy Apple, but cheaper",
+     "at": 68
+    },
+    {
+     "t": "deadline: tomorrow 9 AM",
+     "at": 77
+    },
+    {
+     "t": "budget: \"exposure\"",
+     "at": 96,
+     "c": "#E0241B"
+    }
+   ],
+   "sprayColor": "#FF4FA3",
+   "barcodeText": "EVIE",
+   "sfx": [
+    {
+     "src": "sfx/toon_pop.wav",
+     "frame": 0,
+     "volume": 0.6
+    },
+    {
+     "src": "sfx/tech_mouse_click.wav",
+     "frame": 14,
+     "volume": 0.45
+    },
+    {
+     "src": "sfx/tech_mouse_click.wav",
+     "frame": 23,
+     "volume": 0.45
+    },
+    {
+     "src": "sfx/tech_mouse_click.wav",
+     "frame": 32,
+     "volume": 0.45
+    },
+    {
+     "src": "sfx/tech_mouse_click.wav",
+     "frame": 41,
+     "volume": 0.45
+    },
+    {
+     "src": "sfx/tech_mouse_click.wav",
+     "frame": 50,
+     "volume": 0.45
+    },
+    {
+     "src": "sfx/tech_mouse_click.wav",
+     "frame": 59,
+     "volume": 0.45
+    },
+    {
+     "src": "sfx/tech_mouse_click.wav",
+     "frame": 68,
+     "volume": 0.45
+    },
+    {
+     "src": "sfx/tech_mouse_click.wav",
+     "frame": 77,
+     "volume": 0.45
+    },
+    {
+     "src": "sfx/meme_podozrenie.wav",
+     "frame": 96,
+     "volume": 0.55
+    }
+   ],
+   "preset": "full",
+   "id": "ticket",
+   "durationInFrames": 150,
+   "uiTitle": "TICKET DEV-1042",
+   "memeText": "Client: “It's just\na small change”"
+  },
+  {
+   "typeLabels": false,
+   "mediaType": "video",
+   "mediaPosition": "50% 50%",
+   "mediaZoomFrom": 1,
+   "mediaZoom": 1.08,
+   "cutoutHeight": 1000,
+   "cutoutX": 0,
+   "cutoutAlign": "bottom",
+   "mediaTop": 806,
+   "heroFont": "display",
+   "heroSize": 240,
+   "heroTop": 640,
+   "topBgColor": "#F2EADF",
+   "heroColor": "#E0241B",
+   "bottomStripeColor": "#E0241B",
+   "showStripe": false,
+   "punchTop": 1400,
+   "punchDelay": 10,
+   "punchStyle": "plate",
+   "punchSize": 88,
+   "punchAccentColor": "#FFD23F",
+   "footnoteFrame": 40,
+   "zineColor": "#FF4FA3",
+   "zineShadowColor": "#C2186F",
+   "zineBg": "#2E7BF0",
+   "zineTop": 200,
+   "hearts": true,
+   "polaroid": false,
+   "polaroidTop": 600,
+   "polaroidTilt": -3,
+   "bigTop": 250,
+   "bigSize": 230,
+   "bigColor": "#FFFFFF",
+   "bigAccentLine": -1,
+   "bigAccentColor": "#FFD23F",
+   "bigAnim": "slam",
+   "flash": true,
+   "memeBarH": 560,
+   "memeSize": 96,
+   "memeTop": 300,
+   "memeInk": "light",
+   "bgColor": "#000000",
+   "uiKind": "none",
+   "uiTop": 1080,
+   "uiEnter": true,
+   "uiLines": [],
+   "sprayColor": "#FF4FA3",
+   "barcodeText": "EVIE",
+   "sfx": [
+    {
+     "src": "sfx/trans_flash.wav",
+     "frame": 0,
+     "volume": 0.6
+    },
+    {
+     "src": "sfx/cine_downlifter.wav",
+     "frame": 0,
+     "volume": 0.6
+    },
+    {
+     "src": "sfx/meme_faa.wav",
+     "frame": 14,
+     "volume": 0.55
+    },
+    {
+     "src": "sfx/toon_blink.wav",
+     "frame": 60,
+     "volume": 0.5
+    }
+   ],
+   "preset": "full",
+   "id": "reveal",
+   "durationInFrames": 93,
+   "mediaSrc": "media/memes_en/dev.mp4",
+   "memeText": "The developer:"
+  }
+ ]
+}
