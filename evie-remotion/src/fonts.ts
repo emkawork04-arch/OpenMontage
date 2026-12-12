@@ -12,6 +12,7 @@ export const FONTS = {
   label: 'Montserrat',
   caption: 'Inter',
   condensed: 'Oswald',
+  mono: 'JetBrains Mono',
 } as const;
 
 const files: [string, string, FontFaceDescriptors?][] = [
@@ -25,6 +26,7 @@ const files: [string, string, FontFaceDescriptors?][] = [
   [FONTS.caption, 'fonts/Inter-ExtraBold.otf', { weight: '800' }],
   [FONTS.caption, 'fonts/Inter-Black.otf', { weight: '900' }],
   [FONTS.condensed, 'fonts/Oswald.ttf', { weight: '200 700' }],
+  [FONTS.mono, 'fonts/JetBrainsMono-Bold.ttf', { weight: '700' }],
 ];
 
 let loaded = false;

@@ -9,12 +9,27 @@ export const SfxCueSchema = z.object({
 
 export const MemeSceneSchema = z.object({
   id: z.string(),
-  preset: z.enum(['poster', 'zine', 'spray', 'full']),
+  preset: z.enum(['poster', 'zine', 'spray', 'full', 'meme']),
   durationInFrames: z.number().min(15),
   // Background photo/video. Optional: 'poster' can be a pure cream editorial layout.
   mediaSrc: z.string().optional(),
   mediaType: z.enum(['video', 'image']).default('image'),
   mediaPosition: z.string().default('50% 50%'), // CSS object-position for the cover crop
+  mediaZoomFrom: z.number().default(1), // 'meme'/'full': slow push from..to (punch-in = e.g. 1.35 -> 1.45)
+  mediaZoom: z.number().default(1.06),
+  // classic meme-page text: 'meme' = black text on a white top bar; 'full' = white outlined text over footage
+  memeText: z.string().optional(),
+  memeBarH: z.number().default(560),
+  memeSize: z.number().default(74),
+  memeTop: z.number().default(300), // 'full' only
+  memeInk: z.enum(['light', 'dark']).default('light'), // 'dark' = plain black text for light backgrounds
+  bgColor: z.string().default('#000000'), // 'full' background when there is no media
+  // UI overlays for 'full': fake terminal / code-review card / printing order ticket
+  uiKind: z.enum(['none', 'terminal', 'review', 'receipt']).default('none'),
+  uiTitle: z.string().optional(),
+  uiTop: z.number().default(1080),
+  uiEnter: z.boolean().default(true), // window pops in at frame 0
+  uiLines: z.array(z.object({ t: z.string(), at: z.number().default(0), c: z.string().optional() })).default([]),
   // EVIE addition: transparent PNG of the animal, drawn ABOVE the title (text-behind-animal).
   cutoutSrc: z.string().optional(),
   cutoutHeight: z.number().default(1000), // px on the 1920 canvas

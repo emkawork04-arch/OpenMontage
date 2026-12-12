@@ -262,3 +262,92 @@ export const CaptionPlate: React.FC<{
     </div>
   );
 };
+
+type UiLine = { t: string; at: number; c?: string };
+
+const usePop = (delay: number, enabled = true) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  return enabled ? spring({ frame: frame - delay, fps, config: { damping: 15, stiffness: 210 } }) : 1;
+};
+
+/** Fake dark terminal window; each line types in from its `at` frame (2 frames per char). */
+export const TerminalWindow: React.FC<{ title?: string; top: number; lines: UiLine[]; enter?: boolean }> = ({ title = 'zsh — evie@prod', top, lines, enter = true }) => {
+  const frame = useCurrentFrame();
+  const p = usePop(0, enter);
+  return (
+    <div style={{ position: 'absolute', left: 60, right: 60, top, zIndex: 35, borderRadius: 24, overflow: 'hidden', background: 'rgba(13,17,23,0.95)', boxShadow: '0 30px 70px rgba(0,0,0,0.55)', border: '2px solid rgba(255,255,255,0.08)', transform: `translateY(${(1 - p) * 120}px) scale(${0.94 + 0.06 * p})`, opacity: p }}>
+      <div style={{ height: 64, display: 'flex', alignItems: 'center', gap: 14, padding: '0 26px', background: '#1F242C' }}>
+        {['#FF5F57', '#FEBC2E', '#28C840'].map((c) => <div key={c} style={{ width: 22, height: 22, borderRadius: 11, background: c }} />)}
+        <div style={{ flex: 1, textAlign: 'center', fontFamily: FONTS.mono, fontSize: 26, color: '#8B949E', marginRight: 90 }}>{title}</div>
+      </div>
+      <div style={{ padding: '26px 34px 34px', fontFamily: FONTS.mono, fontWeight: 700, fontSize: 52, lineHeight: 1.36, minHeight: 200 }}>
+        {lines.map((l, i) => {
+          const n = Math.max(0, Math.floor((frame - l.at) / 2) + 1);
+          if (frame < l.at) return null;
+          const shown = Array.from(l.t).slice(0, n).join('');
+          const typing = n < Array.from(l.t).length;
+          const isLast = lines.filter((x) => frame >= x.at).slice(-1)[0] === l;
+          return (
+            <div key={i} style={{ color: l.c ?? '#E6EDF3', whiteSpace: 'pre-wrap' }}>
+              {shown}
+              {(typing || isLast) && <span style={{ opacity: Math.floor(frame / 8) % 2 ? 0 : 1, color: '#E6EDF3' }}>▍</span>}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+/** Code-review style card (generic, not a copy of any product UI). Lines starting with '!' = red pill, '+' = green pill. */
+export const ReviewCard: React.FC<{ title?: string; top: number; lines: UiLine[]; enter?: boolean }> = ({ title = 'senior_dev', top, lines, enter = true }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const p = usePop(0, enter);
+  return (
+    <div style={{ position: 'absolute', left: 60, right: 60, top, zIndex: 35, borderRadius: 28, background: '#FFFFFF', boxShadow: '0 30px 70px rgba(0,0,0,0.45)', padding: '30px 36px', transform: `translateY(${(1 - p) * 140}px)`, opacity: p, fontFamily: FONTS.caption }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 20, marginBottom: 14 }}>
+        <div style={{ width: 84, height: 84, borderRadius: 42, background: 'linear-gradient(135deg,#FFB347,#E07A1F)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 36, fontWeight: 800, color: '#fff' }}>R</div>
+        <div>
+          <div style={{ fontWeight: 800, fontSize: 46, color: '#111' }}>{title}</div>
+          <div style={{ fontWeight: 800, fontSize: 30, color: '#8B8B8B' }}>reviewed your pull request · just now</div>
+        </div>
+      </div>
+      {lines.map((l, i) => {
+        if (frame < l.at) return null;
+        const s = !enter && l.at === 0 ? 1 : spring({ frame: frame - l.at, fps, config: { damping: 13, stiffness: 240 } });
+        const pill = l.t.startsWith('!') || l.t.startsWith('+');
+        const txt = pill ? l.t.slice(1) : l.t;
+        const bg = l.t.startsWith('!') ? '#E5383B' : '#2DA44E';
+        return (
+          <div key={i} style={{ marginTop: 14, transform: `scale(${0.85 + 0.15 * s})`, transformOrigin: 'left center', opacity: s }}>
+            {pill ? (
+              <span style={{ display: 'inline-block', background: bg, color: '#fff', fontWeight: 800, fontSize: 50, padding: '8px 28px', borderRadius: 44 }}>{txt}</span>
+            ) : (
+              <div style={{ fontWeight: 800, fontSize: 56, lineHeight: 1.18, color: l.c ?? '#111', whiteSpace: 'pre-line' }}>{txt}</div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+/** Thermal-printer order ticket that grows as lines print. */
+export const ReceiptTicket: React.FC<{ title?: string; top: number; lines: UiLine[] }> = ({ title = 'ORDER #0147', top, lines }) => {
+  const frame = useCurrentFrame();
+  const shown = lines.filter((l) => frame >= l.at);
+  const jitter = shown.length && frame - shown[shown.length - 1].at < 3 ? 2 : 0;
+  return (
+    <div style={{ position: 'absolute', top, left: 0, right: 0, display: 'flex', justifyContent: 'center', zIndex: 35 }}>
+      <div style={{ width: 900, background: '#FBF8F1', boxShadow: '0 26px 60px rgba(0,0,0,0.28)', padding: '34px 46px 44px', fontFamily: FONTS.mono, fontWeight: 700, color: '#1A1A1A', transform: `translateY(${jitter}px) rotate(-1deg)`, clipPath: 'polygon(0 0,100% 0,100% calc(100% - 14px),97% 100%,94% calc(100% - 14px),91% 100%,88% calc(100% - 14px),85% 100%,82% calc(100% - 14px),79% 100%,76% calc(100% - 14px),73% 100%,70% calc(100% - 14px),67% 100%,64% calc(100% - 14px),61% 100%,58% calc(100% - 14px),55% 100%,52% calc(100% - 14px),49% 100%,46% calc(100% - 14px),43% 100%,40% calc(100% - 14px),37% 100%,34% calc(100% - 14px),31% 100%,28% calc(100% - 14px),25% 100%,22% calc(100% - 14px),19% 100%,16% calc(100% - 14px),13% 100%,10% calc(100% - 14px),7% 100%,4% calc(100% - 14px),1% 100%,0 calc(100% - 14px))' }}>
+        <div style={{ textAlign: 'center', fontSize: 54, letterSpacing: '0.06em' }}>{title}</div>
+        <div style={{ borderTop: '4px dashed #1A1A1A', margin: '16px 0 12px' }} />
+        {shown.map((l, i) => (
+          <div key={i} style={{ fontSize: 50, lineHeight: 1.3, whiteSpace: 'pre', color: l.c ?? '#1A1A1A' }}>{l.t}</div>
+        ))}
+      </div>
+    </div>
+  );
+};

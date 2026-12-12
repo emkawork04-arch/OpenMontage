@@ -17,6 +17,9 @@ import {
   Asterisk,
   BarcodeStamp,
   CaptionPlate,
+  ReceiptTicket,
+  ReviewCard,
+  TerminalWindow,
   CornerLabels,
   Cutout,
   FilmGrainOverlay,
@@ -31,9 +34,9 @@ loadEvieFonts();
 
 const resolve = (src: string) => (src.startsWith('http') ? src : staticFile(src));
 
-const MediaLayer: React.FC<{ src: string; type: 'video' | 'image'; durationInFrames: number; position?: string; zoom?: number }> = ({ src, type, durationInFrames, position = '50% 50%', zoom = 1.06 }) => {
+const MediaLayer: React.FC<{ src: string; type: 'video' | 'image'; durationInFrames: number; position?: string; zoom?: number; zoomFrom?: number }> = ({ src, type, durationInFrames, position = '50% 50%', zoom = 1.06, zoomFrom = 1 }) => {
   const frame = useCurrentFrame();
-  const scale = interpolate(frame, [0, durationInFrames], [1, zoom], { extrapolateRight: 'clamp' });
+  const scale = interpolate(frame, [0, durationInFrames], [zoomFrom, zoom], { extrapolateRight: 'clamp' });
   const style: React.CSSProperties = { width: '100%', height: '100%', objectFit: 'cover', objectPosition: position };
   return (
     <div style={{ width: '100%', height: '100%', overflow: 'hidden', transform: `scale(${scale})`, transformOrigin: 'center center' }}>
@@ -207,12 +210,15 @@ const FullScene: React.FC<{ scene: MemeScene }> = ({ scene }) => {
   const lastHit = Math.max(0, (lines.length - 1) * 6);
   const shake = frame >= lastHit && frame < lastHit + 6 ? Math.sin(frame * 9) * (lastHit + 6 - frame) * 2.2 : 0;
   return (
-    <AbsoluteFill style={{ backgroundColor: '#000' }}>
+    <AbsoluteFill style={{ backgroundColor: scene.bgColor }}>
       <div style={{ position: 'absolute', inset: 0, transform: `translate(${shake}px, ${shake * 0.6}px)` }}>
-        {scene.mediaSrc && <MediaLayer src={scene.mediaSrc} type={scene.mediaType} durationInFrames={scene.durationInFrames} position={scene.mediaPosition} zoom={1.08} />}
+        {scene.mediaSrc && <MediaLayer src={scene.mediaSrc} type={scene.mediaType} durationInFrames={scene.durationInFrames} position={scene.mediaPosition} zoom={scene.mediaZoom} zoomFrom={scene.mediaZoomFrom} />}
       </div>
       {/* soft top/bottom shade so type always reads, no blur */}
-      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.0) 38%, rgba(0,0,0,0.0) 62%, rgba(0,0,0,0.45) 100%)' }} />
+      {scene.mediaSrc && <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.0) 38%, rgba(0,0,0,0.0) 62%, rgba(0,0,0,0.45) 100%)' }} />}
+      {scene.uiKind === 'terminal' && <TerminalWindow title={scene.uiTitle} top={scene.uiTop} lines={scene.uiLines} enter={scene.uiEnter} />}
+      {scene.uiKind === 'review' && <ReviewCard title={scene.uiTitle} top={scene.uiTop} lines={scene.uiLines} enter={scene.uiEnter} />}
+      {scene.uiKind === 'receipt' && <ReceiptTicket title={scene.uiTitle} top={scene.uiTop} lines={scene.uiLines} />}
       <div style={{ position: 'absolute', top: scene.bigTop, left: 40, right: 40, display: 'flex', flexDirection: 'column', alignItems: 'center', zIndex: 20 }}>
         {lines.map((ln, i) => {
           const size = Math.min(scene.bigSize, Math.floor(1000 / (Math.max(2, Array.from(ln).length) * 0.52)));
@@ -235,8 +241,33 @@ const FullScene: React.FC<{ scene: MemeScene }> = ({ scene }) => {
           );
         })}
       </div>
+      {scene.memeText && <OutlinedText text={scene.memeText} top={scene.memeTop} size={scene.memeSize} dark={scene.memeInk === 'dark'} />}
       {scene.flash && <AbsoluteFill style={{ backgroundColor: '#FFFFFF', opacity: interpolate(frame, [0, 5], [0.85, 0], { extrapolateRight: 'clamp' }), zIndex: 50 }} />}
       <CornerLabels topLeft={scene.topLeft} topRight={scene.topRight} color="#FFFFFF" startFrame={4} animate={scene.typeLabels} />
+    </AbsoluteFill>
+  );
+};
+
+/** TikTok-native caption: white Inter ExtraBold with a thick black outline, centred. */
+const OutlinedText: React.FC<{ text: string; top: number; size: number; dark?: boolean }> = ({ text, top, size, dark }) => (
+  <div style={{ position: 'absolute', top, left: 70, right: 70, textAlign: 'center', zIndex: 30, fontFamily: FONTS.caption, fontWeight: 800, fontSize: size, lineHeight: 1.12, color: dark ? '#111' : '#FFFFFF', WebkitTextStroke: dark ? undefined : `${Math.round(size * 0.16)}px #000`, paintOrder: 'stroke fill', whiteSpace: 'pre-line', textShadow: dark ? undefined : '0 4px 14px rgba(0,0,0,0.35)' }}>
+    {text}
+  </div>
+);
+
+/** Classic meme-page layout: white bar on top with plain black text, footage below. No animation on text (that's the genre). */
+const MemePageScene: React.FC<{ scene: MemeScene }> = ({ scene }) => {
+  const lines = (scene.memeText ?? '').split('\n');
+  const longest = Math.max(1, ...lines.map((l) => Array.from(l).length));
+  const size = Math.min(scene.memeSize, Math.floor(900 / (longest * 0.55)));
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#FFFFFF' }}>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: scene.memeBarH, bottom: 0, overflow: 'hidden', background: '#000' }}>
+        {scene.mediaSrc && <MediaLayer src={scene.mediaSrc} type={scene.mediaType} durationInFrames={scene.durationInFrames} position={scene.mediaPosition} zoom={scene.mediaZoom} zoomFrom={scene.mediaZoomFrom} />}
+      </div>
+      <div style={{ position: 'absolute', left: 64, right: 64, top: 160, height: scene.memeBarH - 190, display: 'flex', alignItems: 'flex-end' }}>
+        <div style={{ fontFamily: FONTS.caption, fontWeight: 800, fontSize: size, lineHeight: 1.16, color: '#000', whiteSpace: 'pre-line', letterSpacing: '-0.01em' }}>{scene.memeText}</div>
+      </div>
     </AbsoluteFill>
   );
 };
@@ -272,7 +303,7 @@ const SprayScene: React.FC<{ scene: MemeScene }> = ({ scene }) => {
 };
 
 const SceneRenderer: React.FC<{ scene: MemeScene; gain: number }> = ({ scene, gain }) => {
-  const body = scene.preset === 'poster' ? <PosterScene scene={scene} /> : scene.preset === 'zine' ? <ZineScene scene={scene} /> : scene.preset === 'full' ? <FullScene scene={scene} /> : <SprayScene scene={scene} />;
+  const body = scene.preset === 'poster' ? <PosterScene scene={scene} /> : scene.preset === 'zine' ? <ZineScene scene={scene} /> : scene.preset === 'full' ? <FullScene scene={scene} /> : scene.preset === 'meme' ? <MemePageScene scene={scene} /> : <SprayScene scene={scene} />;
   return (
     <AbsoluteFill>
       {body}

@@ -1,0 +1,204 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "sfxGain": 1.0,
+ "scenes": [
+  {
+   "typeLabels": false,
+   "mediaType": "video",
+   "mediaPosition": "50% 35%",
+   "mediaZoomFrom": 1,
+   "mediaZoom": 1.06,
+   "cutoutHeight": 1000,
+   "cutoutX": 0,
+   "cutoutAlign": "bottom",
+   "mediaTop": 806,
+   "heroFont": "display",
+   "heroSize": 240,
+   "heroTop": 640,
+   "topBgColor": "#F2EADF",
+   "heroColor": "#E0241B",
+   "bottomStripeColor": "#E0241B",
+   "showStripe": false,
+   "punchTop": 1400,
+   "punchDelay": 10,
+   "punchStyle": "plate",
+   "punchSize": 88,
+   "punchAccentColor": "#FFD23F",
+   "footnoteFrame": 40,
+   "zineColor": "#FF4FA3",
+   "zineShadowColor": "#C2186F",
+   "zineBg": "#2E7BF0",
+   "zineTop": 200,
+   "hearts": true,
+   "polaroid": false,
+   "polaroidTop": 600,
+   "polaroidTilt": -3,
+   "bigTop": 250,
+   "bigSize": 230,
+   "bigColor": "#FFFFFF",
+   "bigAccentLine": -1,
+   "bigAccentColor": "#FFD23F",
+   "bigAnim": "slam",
+   "flash": false,
+   "memeBarH": 560,
+   "memeSize": 72,
+   "memeTop": 190,
+   "memeInk": "light",
+   "bgColor": "#000000",
+   "uiKind": "terminal",
+   "uiTop": 1070,
+   "uiEnter": true,
+   "uiLines": [
+    {
+     "t": "$ git commit -m \"fixed it\"",
+     "at": 4
+    },
+    {
+     "t": "> 1 bug fixed. legend.",
+     "at": 44,
+     "c": "#3FB950"
+    }
+   ],
+   "sprayColor": "#FF4FA3",
+   "barcodeText": "EVIE",
+   "sfx": [
+    {
+     "src": "sfx/tech_keyboard.wav",
+     "frame": 4,
+     "volume": 0.6
+    },
+    {
+     "src": "sfx/tech_keyboard.wav",
+     "frame": 22,
+     "volume": 0.55
+    },
+    {
+     "src": "sfx/game_coin.wav",
+     "frame": 44,
+     "volume": 0.6
+    }
+   ],
+   "preset": "full",
+   "uiTitle": "zsh — evie@prod",
+   "id": "fixed",
+   "durationInFrames": 75,
+   "mediaSrc": "media/memes_en/bug_a.mp4",
+   "memeText": "Me after fixing\nONE bug:"
+  },
+  {
+   "typeLabels": false,
+   "mediaType": "video",
+   "mediaPosition": "50% 35%",
+   "mediaZoomFrom": 1,
+   "mediaZoom": 1.08,
+   "cutoutHeight": 1000,
+   "cutoutX": 0,
+   "cutoutAlign": "bottom",
+   "mediaTop": 806,
+   "heroFont": "display",
+   "heroSize": 240,
+   "heroTop": 640,
+   "topBgColor": "#F2EADF",
+   "heroColor": "#E0241B",
+   "bottomStripeColor": "#E0241B",
+   "showStripe": false,
+   "punchTop": 1400,
+   "punchDelay": 10,
+   "punchStyle": "plate",
+   "punchSize": 88,
+   "punchAccentColor": "#FFD23F",
+   "footnoteFrame": 40,
+   "zineColor": "#FF4FA3",
+   "zineShadowColor": "#C2186F",
+   "zineBg": "#2E7BF0",
+   "zineTop": 200,
+   "hearts": true,
+   "polaroid": false,
+   "polaroidTop": 600,
+   "polaroidTilt": -3,
+   "bigTop": 250,
+   "bigSize": 230,
+   "bigColor": "#FFFFFF",
+   "bigAccentLine": -1,
+   "bigAccentColor": "#FFD23F",
+   "bigAnim": "slam",
+   "flash": true,
+   "memeBarH": 560,
+   "memeSize": 72,
+   "memeTop": 190,
+   "memeInk": "light",
+   "bgColor": "#000000",
+   "uiKind": "terminal",
+   "uiTop": 1070,
+   "uiEnter": false,
+   "uiLines": [
+    {
+     "t": "$ npm run build",
+     "at": 0
+    },
+    {
+     "t": "ERROR  47 new bugs found",
+     "at": 20,
+     "c": "#FF7B72"
+    },
+    {
+     "t": "ERROR  prod is down",
+     "at": 52,
+     "c": "#FF7B72"
+    },
+    {
+     "t": "WARN   it is Friday 17:59",
+     "at": 90,
+     "c": "#E3B341"
+    }
+   ],
+   "sprayColor": "#FF4FA3",
+   "barcodeText": "EVIE",
+   "sfx": [
+    {
+     "src": "sfx/tech_glitch.wav",
+     "frame": 0,
+     "volume": 0.7
+    },
+    {
+     "src": "sfx/meme_oshibka.wav",
+     "frame": 20,
+     "volume": 0.7
+    },
+    {
+     "src": "sfx/toon_run.wav",
+     "frame": 24,
+     "volume": 0.5
+    },
+    {
+     "src": "sfx/tech_static.wav",
+     "frame": 52,
+     "volume": 0.5
+    },
+    {
+     "src": "sfx/game_crash.wav",
+     "frame": 54,
+     "volume": 0.6
+    },
+    {
+     "src": "sfx/cine_glitch_riser.wav",
+     "frame": 88,
+     "volume": 0.5
+    },
+    {
+     "src": "sfx/meme_faa.wav",
+     "frame": 128,
+     "volume": 0.6
+    }
+   ],
+   "preset": "full",
+   "uiTitle": "zsh — evie@prod",
+   "id": "bugs",
+   "durationInFrames": 165,
+   "mediaSrc": "media/memes_en/bug_b.mp4",
+   "memeText": "The 47 new bugs\nit created:"
+  }
+ ]
+}
