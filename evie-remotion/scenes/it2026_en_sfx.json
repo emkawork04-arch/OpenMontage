@@ -1,0 +1,507 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "sfxGain": 1.0,
+ "scenes": [
+  {
+   "typeLabels": true,
+   "mediaType": "image",
+   "cutoutHeight": 1000,
+   "cutoutX": 75,
+   "cutoutAlign": "bottom",
+   "mediaTop": 806,
+   "heroFont": "display",
+   "heroSize": 200,
+   "heroTop": 640,
+   "topBgColor": "#F2EADF",
+   "heroColor": "#E0241B",
+   "bottomStripeColor": "#E0241B",
+   "showStripe": false,
+   "punchTop": 1372,
+   "punchDelay": 24,
+   "footnoteFrame": 36,
+   "zineColor": "#FF4FA3",
+   "zineShadowColor": "#C2186F",
+   "zineBg": "#2E7BF0",
+   "zineTop": 330,
+   "hearts": true,
+   "sprayColor": "#FF4FA3",
+   "barcodeText": "EVIE 2026",
+   "id": "hook",
+   "preset": "poster",
+   "durationInFrames": 62,
+   "cutoutSrc": "media/it/gta_dog.png",
+   "heroTitle": "IT GUYS",
+   "heroBottom": 905,
+   "kicker": "how",
+   "footnote": "*live in 2026",
+   "topLeft": "EVIE STUDIO",
+   "topRight": "ISSUE Nº 02",
+   "sfx": [
+    {
+     "src": "sfx/toon_pop.wav",
+     "frame": 1,
+     "volume": 0.7
+    },
+    {
+     "src": "sfx/game_hit.wav",
+     "frame": 6,
+     "volume": 0.35
+    },
+    {
+     "src": "sfx/game_hit.wav",
+     "frame": 14,
+     "volume": 0.35
+    },
+    {
+     "src": "sfx/tech_keyboard.wav",
+     "frame": 20,
+     "volume": 0.25
+    },
+    {
+     "src": "sfx/meme_ok.wav",
+     "frame": 37,
+     "volume": 0.8
+    }
+   ]
+  },
+  {
+   "typeLabels": false,
+   "mediaType": "image",
+   "cutoutHeight": 1160,
+   "cutoutX": 0,
+   "cutoutAlign": "media",
+   "mediaTop": 806,
+   "heroFont": "display",
+   "heroSize": 200,
+   "heroTop": 640,
+   "topBgColor": "#F2EADF",
+   "heroColor": "#E0241B",
+   "bottomStripeColor": "#E0241B",
+   "showStripe": false,
+   "punchTop": 1372,
+   "punchDelay": 24,
+   "footnoteFrame": 64,
+   "zineColor": "#FF4FA3",
+   "zineShadowColor": "#C2186F",
+   "zineBg": "#2E7BF0",
+   "zineTop": 330,
+   "hearts": true,
+   "sprayColor": "#FF4FA3",
+   "barcodeText": "EVIE 2026",
+   "id": "item1",
+   "preset": "poster",
+   "durationInFrames": 84,
+   "mediaSrc": "media/it/money.jpg",
+   "cutoutSrc": "media/it/money_dog.png",
+   "heroTitle": "MONEY",
+   "heroBottom": 846,
+   "punch": "success:\ntrial version",
+   "topLeft": "EVIE STUDIO",
+   "topRight": "NO. 01 / 07",
+   "sfx": [
+    {
+     "src": "sfx/trans_whoosh.wav",
+     "frame": 0,
+     "volume": 0.45
+    },
+    {
+     "src": "sfx/game_hit.wav",
+     "frame": 4,
+     "volume": 0.25
+    },
+    {
+     "src": "sfx/game_coin.wav",
+     "frame": 24,
+     "volume": 1.0
+    }
+   ]
+  },
+  {
+   "typeLabels": false,
+   "mediaType": "image",
+   "cutoutHeight": 1160,
+   "cutoutX": 0,
+   "cutoutAlign": "media",
+   "mediaTop": 806,
+   "heroFont": "display",
+   "heroSize": 200,
+   "heroTop": 640,
+   "topBgColor": "#F2EADF",
+   "heroColor": "#E0241B",
+   "bottomStripeColor": "#E0241B",
+   "showStripe": false,
+   "punchTop": 1372,
+   "punchDelay": 24,
+   "footnoteFrame": 64,
+   "zineColor": "#FF4FA3",
+   "zineShadowColor": "#C2186F",
+   "zineBg": "#2E7BF0",
+   "zineTop": 330,
+   "hearts": true,
+   "sprayColor": "#FF4FA3",
+   "barcodeText": "EVIE 2026",
+   "id": "item2",
+   "preset": "poster",
+   "durationInFrames": 78,
+   "mediaSrc": "media/it/call.jpg",
+   "cutoutSrc": "media/it/call_dog.png",
+   "heroTitle": "ON A\nCALL",
+   "heroBottom": 846,
+   "punch": "\"Yep, totally\nlistening…\"",
+   "topLeft": "EVIE STUDIO",
+   "topRight": "NO. 02 / 07",
+   "sfx": [
+    {
+     "src": "sfx/trans_whoosh.wav",
+     "frame": 0,
+     "volume": 0.45
+    },
+    {
+     "src": "sfx/game_hit.wav",
+     "frame": 4,
+     "volume": 0.25
+    },
+    {
+     "src": "sfx/meme_podozrenie.wav",
+     "frame": 24,
+     "volume": 0.55
+    }
+   ]
+  },
+  {
+   "typeLabels": false,
+   "mediaType": "image",
+   "cutoutHeight": 1160,
+   "cutoutX": 0,
+   "cutoutAlign": "media",
+   "mediaTop": 806,
+   "heroFont": "display",
+   "heroSize": 200,
+   "heroTop": 640,
+   "topBgColor": "#F2EADF",
+   "heroColor": "#E0241B",
+   "bottomStripeColor": "#E0241B",
+   "showStripe": false,
+   "punchTop": 1372,
+   "punchDelay": 24,
+   "footnoteFrame": 64,
+   "zineColor": "#FF4FA3",
+   "zineShadowColor": "#C2186F",
+   "zineBg": "#2E7BF0",
+   "zineTop": 330,
+   "hearts": true,
+   "sprayColor": "#FF4FA3",
+   "barcodeText": "EVIE 2026",
+   "id": "item3",
+   "preset": "poster",
+   "durationInFrames": 84,
+   "mediaSrc": "media/it/vibecode.jpg",
+   "cutoutSrc": "media/it/vibecode_dog.png",
+   "heroTitle": "VIBE\nCODING",
+   "heroBottom": 846,
+   "punch": "no idea how,\nbut it works",
+   "topLeft": "EVIE STUDIO",
+   "topRight": "NO. 03 / 07",
+   "sfx": [
+    {
+     "src": "sfx/trans_whoosh.wav",
+     "frame": 0,
+     "volume": 0.45
+    },
+    {
+     "src": "sfx/game_hit.wav",
+     "frame": 4,
+     "volume": 0.25
+    },
+    {
+     "src": "sfx/game_level_up.wav",
+     "frame": 24,
+     "volume": 0.8
+    },
+    {
+     "src": "sfx/tech_keyboard.wav",
+     "frame": 6,
+     "volume": 0.25
+    }
+   ]
+  },
+  {
+   "typeLabels": false,
+   "mediaType": "image",
+   "cutoutHeight": 1160,
+   "cutoutX": 0,
+   "cutoutAlign": "media",
+   "mediaTop": 806,
+   "heroFont": "display",
+   "heroSize": 200,
+   "heroTop": 640,
+   "topBgColor": "#F2EADF",
+   "heroColor": "#E0241B",
+   "bottomStripeColor": "#E0241B",
+   "showStripe": false,
+   "punchTop": 1372,
+   "punchDelay": 24,
+   "footnoteFrame": 64,
+   "zineColor": "#FF4FA3",
+   "zineShadowColor": "#C2186F",
+   "zineBg": "#2E7BF0",
+   "zineTop": 330,
+   "hearts": true,
+   "sprayColor": "#FF4FA3",
+   "barcodeText": "EVIE 2026",
+   "id": "item4",
+   "preset": "poster",
+   "durationInFrames": 78,
+   "mediaSrc": "media/it/shower.jpg",
+   "cutoutSrc": "media/it/shower_dog.png",
+   "heroTitle": "IN THE\nSHOWER",
+   "heroBottom": 846,
+   "punch": "…and that's when\nthe bug fix hits",
+   "topLeft": "EVIE STUDIO",
+   "topRight": "NO. 04 / 07",
+   "sfx": [
+    {
+     "src": "sfx/trans_whoosh.wav",
+     "frame": 0,
+     "volume": 0.45
+    },
+    {
+     "src": "sfx/game_hit.wav",
+     "frame": 4,
+     "volume": 0.25
+    },
+    {
+     "src": "sfx/meme_shok.wav",
+     "frame": 24,
+     "volume": 0.6
+    }
+   ]
+  },
+  {
+   "typeLabels": false,
+   "mediaType": "image",
+   "cutoutHeight": 1160,
+   "cutoutX": 0,
+   "cutoutAlign": "media",
+   "mediaTop": 806,
+   "heroFont": "display",
+   "heroSize": 200,
+   "heroTop": 640,
+   "topBgColor": "#F2EADF",
+   "heroColor": "#E0241B",
+   "bottomStripeColor": "#E0241B",
+   "showStripe": false,
+   "punchTop": 1372,
+   "punchDelay": 24,
+   "footnoteFrame": 64,
+   "zineColor": "#FF4FA3",
+   "zineShadowColor": "#C2186F",
+   "zineBg": "#2E7BF0",
+   "zineTop": 330,
+   "hearts": true,
+   "sprayColor": "#FF4FA3",
+   "barcodeText": "EVIE 2026",
+   "id": "item5",
+   "preset": "poster",
+   "durationInFrames": 78,
+   "mediaSrc": "media/it/bar.jpg",
+   "cutoutSrc": "media/it/bar_dog.png",
+   "heroTitle": "AT THE\nBAR",
+   "heroBottom": 846,
+   "punch": "prod went down\non Friday night",
+   "topLeft": "EVIE STUDIO",
+   "topRight": "NO. 05 / 07",
+   "sfx": [
+    {
+     "src": "sfx/trans_whoosh.wav",
+     "frame": 0,
+     "volume": 0.45
+    },
+    {
+     "src": "sfx/game_hit.wav",
+     "frame": 4,
+     "volume": 0.25
+    },
+    {
+     "src": "sfx/meme_oshibka.wav",
+     "frame": 24,
+     "volume": 0.8
+    }
+   ]
+  },
+  {
+   "typeLabels": false,
+   "mediaType": "image",
+   "cutoutHeight": 1160,
+   "cutoutX": 0,
+   "cutoutAlign": "media",
+   "mediaTop": 806,
+   "heroFont": "display",
+   "heroSize": 200,
+   "heroTop": 640,
+   "topBgColor": "#F2EADF",
+   "heroColor": "#E0241B",
+   "bottomStripeColor": "#E0241B",
+   "showStripe": false,
+   "punchTop": 1372,
+   "punchDelay": 24,
+   "footnoteFrame": 64,
+   "zineColor": "#FF4FA3",
+   "zineShadowColor": "#C2186F",
+   "zineBg": "#2E7BF0",
+   "zineTop": 330,
+   "hearts": true,
+   "sprayColor": "#FF4FA3",
+   "barcodeText": "EVIE 2026",
+   "id": "item6",
+   "preset": "poster",
+   "durationInFrames": 78,
+   "mediaSrc": "media/it/brigada.jpg",
+   "cutoutSrc": "media/it/brigada_dog.png",
+   "heroTitle": "HANDLES\nBUSINESS",
+   "heroBottom": 846,
+   "punch": "client meeting,\nold school",
+   "topLeft": "EVIE STUDIO",
+   "topRight": "NO. 06 / 07",
+   "sfx": [
+    {
+     "src": "sfx/trans_whoosh.wav",
+     "frame": 0,
+     "volume": 0.45
+    },
+    {
+     "src": "sfx/game_hit.wav",
+     "frame": 4,
+     "volume": 0.25
+    },
+    {
+     "src": "sfx/meme_bass.wav",
+     "frame": 24,
+     "volume": 0.8
+    }
+   ]
+  },
+  {
+   "typeLabels": false,
+   "mediaType": "image",
+   "cutoutHeight": 1160,
+   "cutoutX": 0,
+   "cutoutAlign": "media",
+   "mediaTop": 806,
+   "heroFont": "display",
+   "heroSize": 200,
+   "heroTop": 640,
+   "topBgColor": "#F2EADF",
+   "heroColor": "#E0241B",
+   "bottomStripeColor": "#E0241B",
+   "showStripe": false,
+   "punchTop": 1372,
+   "punchDelay": 24,
+   "footnoteFrame": 64,
+   "zineColor": "#FF4FA3",
+   "zineShadowColor": "#C2186F",
+   "zineBg": "#2E7BF0",
+   "zineTop": 330,
+   "hearts": true,
+   "sprayColor": "#FF4FA3",
+   "barcodeText": "EVIE 2026",
+   "id": "item7",
+   "preset": "poster",
+   "durationInFrames": 90,
+   "mediaSrc": "media/it/gta.jpg",
+   "cutoutSrc": "media/it/gta_dog.png",
+   "heroTitle": "THE NEW\nGTA",
+   "heroBottom": 846,
+   "punch": "forgot the story,\njust driving around",
+   "topLeft": "EVIE STUDIO",
+   "topRight": "NO. 07 / 07",
+   "sfx": [
+    {
+     "src": "sfx/trans_whoosh.wav",
+     "frame": 0,
+     "volume": 0.45
+    },
+    {
+     "src": "sfx/game_hit.wav",
+     "frame": 4,
+     "volume": 0.25
+    },
+    {
+     "src": "sfx/meme_faa.wav",
+     "frame": 24,
+     "volume": 0.8
+    },
+    {
+     "src": "sfx/toon_run.wav",
+     "frame": 50,
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "typeLabels": true,
+   "mediaType": "image",
+   "cutoutHeight": 1160,
+   "cutoutX": 0,
+   "cutoutAlign": "media",
+   "mediaTop": 806,
+   "heroFont": "display",
+   "heroSize": 200,
+   "heroTop": 640,
+   "topBgColor": "#F2EADF",
+   "heroColor": "#E0241B",
+   "bottomStripeColor": "#E0241B",
+   "showStripe": false,
+   "punchTop": 1372,
+   "punchDelay": 24,
+   "footnoteFrame": 64,
+   "zineColor": "#FF4FA3",
+   "zineShadowColor": "#C2186F",
+   "zineBg": "#2E7BF0",
+   "zineTop": 330,
+   "hearts": true,
+   "sprayColor": "#FF4FA3",
+   "barcodeText": "EVIE 2026",
+   "id": "end",
+   "preset": "spray",
+   "durationInFrames": 96,
+   "mediaSrc": "media/sky_meadow.jpg",
+   "cutoutSrc": "media/it/money_dog.png",
+   "sprayMainLine": "don't",
+   "sprayStrikeLine": "burn out",
+   "spraySubLine": "Camera: done.",
+   "barcodeCaption": "life goes on",
+   "bottomLeft": "EVIE STUDIO",
+   "bottomRight": "IT · 2026",
+   "sfx": [
+    {
+     "src": "sfx/trans_whoosh2.wav",
+     "frame": 0,
+     "volume": 0.5
+    },
+    {
+     "src": "sfx/trans_flick.wav",
+     "frame": 14,
+     "volume": 0.8
+    },
+    {
+     "src": "sfx/cine_downlifter.wav",
+     "frame": 30,
+     "volume": 0.4
+    },
+    {
+     "src": "sfx/meme_yeey.wav",
+     "frame": 44,
+     "volume": 0.7
+    },
+    {
+     "src": "sfx/trans_film.wav",
+     "frame": 62,
+     "volume": 0.9
+    }
+   ]
+  }
+ ]
+}

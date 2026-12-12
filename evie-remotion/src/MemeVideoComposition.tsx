@@ -20,6 +20,7 @@ import {
   Cutout,
   FilmGrainOverlay,
   Heart,
+  SprayBand,
   SprayStrike,
   StarSticker,
 } from './components/MemeStyleComponents';
@@ -60,23 +61,38 @@ const DropLetters: React.FC<{ text: string; font: string; size: number; color: s
   );
 };
 
+const HeroLines: React.FC<{ text: string; font: string; maxSize: number; color: string }> = ({ text, font, maxSize, color }) => {
+  const lines = text.split('\n');
+  const wide = font === FONTS.display ? 0.98 : 0.78; // rough glyph width / size
+  return (
+    <>
+      {lines.map((ln, i) => {
+        const size = Math.min(maxSize, Math.floor(1000 / (Math.max(3, Array.from(ln).length) * wide)));
+        return <DropLetters key={i} text={ln} font={font} size={size} color={color} delay={2 + i * 8} />;
+      })}
+    </>
+  );
+};
+
 const PosterScene: React.FC<{ scene: MemeScene }> = ({ scene }) => {
   const frame = useCurrentFrame();
   const push = interpolate(frame, [0, scene.durationInFrames], [1, 1.03]);
   const kickerP = interpolate(frame, [26, 44], [0, 100], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const lineP = interpolate(frame, [40, 52], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const font = scene.heroFont === 'rounded' ? FONTS.rounded : FONTS.display;
+  const reveal = interpolate(frame, [0, 9], [100, 0], { extrapolateRight: 'clamp', easing: (t) => 1 - Math.pow(1 - t, 3) });
+  const heroPos: React.CSSProperties = scene.heroBottom !== undefined ? { bottom: 1920 - scene.heroBottom } : { top: scene.heroTop };
   return (
     <AbsoluteFill style={{ backgroundColor: scene.topBgColor }}>
       {scene.showStripe && <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: '52%', backgroundColor: scene.bottomStripeColor }} />}
       {scene.mediaSrc && (
-        <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: '58%' }}>
+        <div style={{ position: 'absolute', left: 0, right: 0, top: scene.mediaTop, bottom: 0, clipPath: `inset(${reveal}% 0 0 0)` }}>
           <MediaLayer src={scene.mediaSrc} type={scene.mediaType} durationInFrames={scene.durationInFrames} />
         </div>
       )}
       {/* serif kicker with mask reveal + hand underline */}
       {scene.kicker && (
-        <div style={{ position: 'absolute', top: scene.heroTop - 190, left: 0, right: 0, textAlign: 'center', zIndex: 18 }}>
+        <div style={{ position: 'absolute', top: (scene.heroBottom !== undefined ? scene.heroBottom - 470 : scene.heroTop - 190), left: 0, right: 0, textAlign: 'center', zIndex: 18 }}>
           <span style={{ fontFamily: FONTS.serifItalic, fontWeight: 600, fontSize: 64, color: '#111', clipPath: `inset(0 ${100 - kickerP}% 0 0)`, display: 'inline-block' }}>
             {scene.kicker}
           </span>
@@ -86,19 +102,35 @@ const PosterScene: React.FC<{ scene: MemeScene }> = ({ scene }) => {
         </div>
       )}
       {/* hero title: parallax (moves less than the cut-out) */}
-      <div style={{ position: 'absolute', top: scene.heroTop, left: 0, right: 0, zIndex: 20, transform: `scale(${Math.sqrt(push)})` }}>
-        <DropLetters text={scene.heroTitle ?? ''} font={font} size={scene.heroSize} color={scene.heroColor} delay={2} />
+      <div style={{ position: 'absolute', ...heroPos, left: 0, right: 0, zIndex: 20, transform: `scale(${Math.sqrt(push)})` }}>
+        <HeroLines text={scene.heroTitle ?? ''} font={font} maxSize={scene.heroSize} color={scene.heroColor} />
       </div>
-      {scene.footnote && frame > 64 && (
-        <div style={{ position: 'absolute', top: scene.heroTop - 70, right: 150, fontFamily: FONTS.serifItalic, fontSize: 44, color: scene.heroColor, zIndex: 21 }}>{scene.footnote}</div>
+      {scene.footnote && frame > scene.footnoteFrame && (
+        <div style={{ position: 'absolute', top: (scene.heroBottom !== undefined ? scene.heroBottom - 330 : scene.heroTop - 70), right: 150, fontFamily: FONTS.serifItalic, fontSize: 44, color: scene.heroColor, zIndex: 21 }}>{scene.footnote}</div>
       )}
-      <StarSticker x={130} y={scene.heroTop - 20} size={120} color={scene.heroColor} delay={50} />
-      {scene.cutoutSrc && (
+      {scene.footnote && <StarSticker x={130} y={(scene.heroBottom ?? scene.heroTop + 250) - 270} size={120} color={scene.heroColor} delay={scene.footnoteFrame - 14} />}
+      {scene.cutoutSrc && scene.cutoutAlign === 'bottom' && (
         <div style={{ position: 'absolute', inset: 0, transform: `scale(${push})`, transformOrigin: '50% 100%', zIndex: 22 }}>
           <Cutout src={scene.cutoutSrc} height={scene.cutoutHeight} x={scene.cutoutX} delay={8} />
         </div>
       )}
-      <CornerLabels topLeft={scene.topLeft} topRight={scene.topRight} color="#111" rule startFrame={20} />
+      {scene.cutoutSrc && scene.cutoutAlign === 'media' && (
+        // pixel-aligned twin of the media: same box, same zoom -> Evie stands in front of the title
+        <div style={{ position: 'absolute', left: 0, right: 0, top: scene.mediaTop, bottom: 0, zIndex: 22, clipPath: `inset(${reveal}% 0 0 0)` }}>
+          <MediaLayer src={scene.cutoutSrc} type="image" durationInFrames={scene.durationInFrames} />
+        </div>
+      )}
+      {scene.punch && frame >= scene.punchDelay && (
+        <div style={{ position: 'absolute', top: scene.punchTop, left: 0, right: 0, display: 'flex', justifyContent: 'center', zIndex: 24 }}>
+          <div style={{ position: 'relative', padding: '6px 34px' }}>
+            <SprayBand uid={scene.id} delay={scene.punchDelay} />
+            <div style={{ position: 'relative', fontFamily: FONTS.serifItalic, fontWeight: 700, fontSize: 56, lineHeight: 1.08, color: '#FFFFFF', textAlign: 'center', whiteSpace: 'pre-line', opacity: interpolate(frame - scene.punchDelay, [3, 9], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) }}>
+              {scene.punch}
+            </div>
+          </div>
+        </div>
+      )}
+      <CornerLabels topLeft={scene.topLeft} topRight={scene.topRight} color="#111" rule startFrame={20} animate={scene.typeLabels} />
       {(scene.subLeft || scene.subRight) && (
         <div style={{ position: 'absolute', top: 214, left: 70, right: 70, display: 'flex', justifyContent: 'space-between', fontFamily: FONTS.label, fontWeight: 700, fontSize: 22, letterSpacing: '0.32em', color: '#111', zIndex: 30, opacity: interpolate(frame, [30, 40], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) }}>
           <span>{scene.subLeft}</span>
@@ -174,21 +206,21 @@ const SprayScene: React.FC<{ scene: MemeScene }> = ({ scene }) => {
   );
 };
 
-const SceneRenderer: React.FC<{ scene: MemeScene }> = ({ scene }) => {
+const SceneRenderer: React.FC<{ scene: MemeScene; gain: number }> = ({ scene, gain }) => {
   const body = scene.preset === 'poster' ? <PosterScene scene={scene} /> : scene.preset === 'zine' ? <ZineScene scene={scene} /> : <SprayScene scene={scene} />;
   return (
     <AbsoluteFill>
       {body}
       {scene.sfx.map((c, i) => (
         <Sequence key={i} from={c.frame} layout="none">
-          <Audio src={staticFile(c.src)} volume={c.volume} />
+          <Audio src={staticFile(c.src)} volume={c.volume * gain} />
         </Sequence>
       ))}
     </AbsoluteFill>
   );
 };
 
-export const MemeVideoComposition: React.FC<MemeVideoProps> = ({ scenes }) => {
+export const MemeVideoComposition: React.FC<MemeVideoProps> = ({ scenes, sfxGain }) => {
   let currentStart = 0;
   return (
     <AbsoluteFill style={{ backgroundColor: '#000000' }}>
@@ -197,7 +229,7 @@ export const MemeVideoComposition: React.FC<MemeVideoProps> = ({ scenes }) => {
         currentStart += scene.durationInFrames;
         return (
           <Sequence key={scene.id} from={from} durationInFrames={scene.durationInFrames}>
-            <SceneRenderer scene={scene} />
+            <SceneRenderer scene={scene} gain={sfxGain} />
           </Sequence>
         );
       })}

@@ -23,8 +23,9 @@ export const CornerLabels: React.FC<{
   color?: string;
   startFrame?: number;
   rule?: boolean;
-}> = ({ topLeft, topRight, bottomLeft, bottomRight, color = '#111111', startFrame = 10, rule = false }) => {
-  const frame = useCurrentFrame();
+  animate?: boolean;
+}> = ({ topLeft, topRight, bottomLeft, bottomRight, color = '#111111', startFrame = 10, rule = false, animate = true }) => {
+  const frame = animate ? useCurrentFrame() : 9999;
   const base: React.CSSProperties = {
     position: 'absolute',
     fontFamily: FONTS.label,
@@ -196,5 +197,35 @@ export const Cutout: React.FC<{ src: string; height: number; x?: number; delay?:
     <div style={{ position: 'absolute', left: 0, right: 0, bottom: -30, display: 'flex', justifyContent: 'center', zIndex: 22, transform: `translate(${x}px, ${y}px)` }}>
       <Img src={resolve(src)} style={{ height, width: 'auto' }} />
     </div>
+  );
+};
+
+/** Pink spray-paint band behind a block of text (sized to its parent), with drips. */
+export const SprayBand: React.FC<{ color?: string; uid: string; delay?: number }> = ({ color = '#FF4FA3', uid, delay = 0 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const p = spring({ frame: frame - delay, fps, config: { damping: 24, stiffness: 140 } });
+  const drip = interpolate(frame - delay, [6, 26], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  return (
+    <svg viewBox="0 0 1000 300" preserveAspectRatio="none" style={{ position: 'absolute', left: '-6%', top: '-14%', width: '112%', height: '150%', overflow: 'visible', zIndex: 0 }}>
+      <defs>
+        <filter id={`band-grain-${uid}`} x="-10%" y="-20%" width="120%" height="160%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.035 0.14" numOctaves={3} seed={7} result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale={26} xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <clipPath id={`band-reveal-${uid}`}>
+          <rect x="-50" y="-60" width={1100 * p} height="460" />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#band-reveal-${uid})`} filter={`url(#band-grain-${uid})`}>
+        <path d="M 20 30 Q 500 0 985 26 L 990 205 Q 500 228 12 210 Z" fill={color} opacity={0.94} />
+        <g opacity={drip} transform={`translate(0 ${-(1 - drip) * 40})`}>
+          <rect x="170" y="190" width="16" height="80" rx="8" fill={color} />
+          <circle cx="178" cy="270" r="12" fill={color} />
+          <rect x="780" y="195" width="13" height="55" rx="7" fill={color} />
+          <circle cx="786" cy="250" r="10" fill={color} />
+        </g>
+      </g>
+    </svg>
   );
 };

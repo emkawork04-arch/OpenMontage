@@ -18,8 +18,16 @@ export const MemeSceneSchema = z.object({
   cutoutSrc: z.string().optional(),
   cutoutHeight: z.number().default(1000), // px on the 1920 canvas
   cutoutX: z.number().default(0), // horizontal offset from centre, px
+  // 'media': cut-out is a pixel-aligned twin of mediaSrc (same crop), drawn over the title inside the media box
+  cutoutAlign: z.enum(['bottom', 'media']).default('bottom'),
+  mediaTop: z.number().default(806), // 'poster': media box from this y to the bottom
+  heroBottom: z.number().optional(), // 'poster': anchor title by its bottom edge (overrides heroTop)
+  punch: z.string().optional(), // 'poster': serif punchline on a pink spray band
+  punchTop: z.number().default(1370),
+  punchDelay: z.number().default(26),
 
   // Corner micro-labels (kept inside IG/TikTok safe zones)
+  typeLabels: z.boolean().default(true), // corner labels type in letter by letter
   topLeft: z.string().optional(),
   topRight: z.string().optional(),
   bottomLeft: z.string().optional(),
@@ -32,6 +40,7 @@ export const MemeSceneSchema = z.object({
   heroTop: z.number().default(640), // px from top
   kicker: z.string().optional(), // serif line above the title
   footnote: z.string().optional(), // red serif joke, e.g. "*почти"
+  footnoteFrame: z.number().default(64),
   subLeft: z.string().optional(),
   subRight: z.string().optional(),
   topBgColor: z.string().default('#F2EADF'),
@@ -61,6 +70,8 @@ export const MemeSceneSchema = z.object({
 
 export const MemeVideoSchema = z.object({
   fps: z.number().default(30),
+  sfxGain: z.number().default(1), // 1 = loud version, ~0.35 = quiet version for trending sound
+
   width: z.number().default(1080),
   height: z.number().default(1920),
   scenes: z.array(MemeSceneSchema),
@@ -72,6 +83,7 @@ export type MemeVideoProps = z.infer<typeof MemeVideoSchema>;
 // Demo built from real Evie material (media files live in public/media, not in git).
 export const defaultMemeVideoProps: MemeVideoProps = {
   fps: 30,
+  sfxGain: 1,
   width: 1080,
   height: 1920,
   scenes: [
@@ -83,6 +95,7 @@ export const defaultMemeVideoProps: MemeVideoProps = {
       cutoutSrc: 'media/evie_grin.png',
       cutoutHeight: 980,
       cutoutX: 20,
+      cutoutAlign: 'bottom', mediaTop: 806, punchTop: 1370, punchDelay: 26, footnoteFrame: 64, typeLabels: true,
       topLeft: 'EVIE STUDIO',
       topRight: 'ISSUE Nº 01',
       heroTitle: 'ЭЙВИ',
@@ -113,6 +126,7 @@ export const defaultMemeVideoProps: MemeVideoProps = {
       mediaSrc: 'media/evie_stare.mp4',
       mediaType: 'video',
       cutoutHeight: 1000, cutoutX: 0,
+      cutoutAlign: 'bottom', mediaTop: 806, punchTop: 1370, punchDelay: 26, footnoteFrame: 64, typeLabels: true,
       topLeft: 'LIVE',
       topRight: '00:03',
       zineLines: ['ВОТ ТАКАЯ', 'ПРИНЦЕССА'],
@@ -140,6 +154,7 @@ export const defaultMemeVideoProps: MemeVideoProps = {
       cutoutSrc: 'media/evie_smug.png',
       cutoutHeight: 860,
       cutoutX: -150,
+      cutoutAlign: 'bottom', mediaTop: 806, punchTop: 1370, punchDelay: 26, footnoteFrame: 64, typeLabels: true,
       sprayMainLine: 'не',
       sprayStrikeLine: 'грусти',
       spraySubLine: 'всё равно покормят',
