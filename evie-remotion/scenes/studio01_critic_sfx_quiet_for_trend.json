@@ -1,0 +1,360 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "sfxGain": 0.35,
+ "scenes": [
+  {
+   "typeLabels": true,
+   "mediaType": "video",
+   "mediaPosition": "50% 40%",
+   "cutoutHeight": 1000,
+   "cutoutX": 0,
+   "cutoutAlign": "bottom",
+   "mediaTop": 806,
+   "heroFont": "display",
+   "heroSize": 240,
+   "heroTop": 640,
+   "topBgColor": "#F2EADF",
+   "heroColor": "#E0241B",
+   "bottomStripeColor": "#E0241B",
+   "showStripe": false,
+   "punchTop": 1280,
+   "punchDelay": 18,
+   "punchStyle": "plate",
+   "punchSize": 88,
+   "punchAccentColor": "#FFD23F",
+   "footnoteFrame": 40,
+   "zineColor": "#FF4FA3",
+   "zineShadowColor": "#C2186F",
+   "zineBg": "#2E7BF0",
+   "zineTop": 190,
+   "hearts": true,
+   "polaroid": true,
+   "polaroidTop": 600,
+   "polaroidTilt": -3,
+   "bigTop": 250,
+   "bigSize": 230,
+   "bigColor": "#FFFFFF",
+   "bigAccentLine": -1,
+   "bigAccentColor": "#FFD23F",
+   "bigAnim": "slam",
+   "flash": false,
+   "sprayColor": "#FF4FA3",
+   "barcodeText": "EVIE 2026",
+   "sfx": [
+    {
+     "src": "sfx/toon_pop.wav",
+     "frame": 2,
+     "volume": 0.7
+    },
+    {
+     "src": "sfx/toon_pop.wav",
+     "frame": 9,
+     "volume": 0.6
+    },
+    {
+     "src": "sfx/game_hit.wav",
+     "frame": 18,
+     "volume": 0.5
+    },
+    {
+     "src": "sfx/meme_podozrenie.wav",
+     "frame": 26,
+     "volume": 0.5
+    }
+   ],
+   "preset": "zine",
+   "id": "critic",
+   "durationInFrames": 69,
+   "mediaSrc": "media/studio01/v2_squint.mp4",
+   "zineLines": [
+    "КОТ-",
+    "КРИТИК"
+   ],
+   "polaroidNote": "рецензент: Ракета",
+   "punch": "Ракета смотрит\nтвой контент",
+   "punchAccent": "ракета"
+  },
+  {
+   "typeLabels": true,
+   "mediaType": "video",
+   "mediaPosition": "50% 40%",
+   "cutoutHeight": 1000,
+   "cutoutX": 0,
+   "cutoutAlign": "bottom",
+   "mediaTop": 806,
+   "heroFont": "display",
+   "heroSize": 240,
+   "heroTop": 640,
+   "topBgColor": "#F2EADF",
+   "heroColor": "#E0241B",
+   "bottomStripeColor": "#E0241B",
+   "showStripe": false,
+   "punchTop": 1400,
+   "punchDelay": 8,
+   "punchStyle": "plate",
+   "punchSize": 88,
+   "punchAccentColor": "#FFD23F",
+   "footnoteFrame": 40,
+   "zineColor": "#FFF8EE",
+   "zineShadowColor": "#111111",
+   "zineBg": "#E0241B",
+   "zineTop": 190,
+   "hearts": false,
+   "polaroid": true,
+   "polaroidTop": 600,
+   "polaroidTilt": 2.5,
+   "bigTop": 250,
+   "bigSize": 230,
+   "bigColor": "#FFFFFF",
+   "bigAccentLine": -1,
+   "bigAccentColor": "#FFD23F",
+   "bigAnim": "slam",
+   "flash": false,
+   "sprayColor": "#FF4FA3",
+   "barcodeText": "EVIE 2026",
+   "sfx": [
+    {
+     "src": "sfx/trans_flick.wav",
+     "frame": 0,
+     "volume": 0.6
+    },
+    {
+     "src": "sfx/toon_blink.wav",
+     "frame": 4,
+     "volume": 0.6
+    },
+    {
+     "src": "sfx/game_hit.wav",
+     "frame": 8,
+     "volume": 0.5
+    }
+   ],
+   "preset": "zine",
+   "id": "hm",
+   "durationInFrames": 48,
+   "mediaSrc": "media/studio01/v2_hm.mp4",
+   "zineLines": [
+    "ХМ…"
+   ],
+   "polaroidNote": "свет: 3/10",
+   "punch": "Свет — так себе",
+   "punchAccent": "себе"
+  },
+  {
+   "typeLabels": true,
+   "mediaType": "video",
+   "mediaPosition": "50% 40%",
+   "cutoutHeight": 1000,
+   "cutoutX": 0,
+   "cutoutAlign": "bottom",
+   "mediaTop": 806,
+   "heroFont": "display",
+   "heroSize": 240,
+   "heroTop": 640,
+   "topBgColor": "#F2EADF",
+   "heroColor": "#E0241B",
+   "bottomStripeColor": "#E0241B",
+   "showStripe": false,
+   "punchTop": 1400,
+   "punchDelay": 8,
+   "punchStyle": "plate",
+   "punchSize": 88,
+   "punchAccentColor": "#FFD23F",
+   "footnoteFrame": 40,
+   "zineColor": "#FF4FA3",
+   "zineShadowColor": "#C2186F",
+   "zineBg": "#111111",
+   "zineTop": 190,
+   "hearts": false,
+   "polaroid": true,
+   "polaroidTop": 600,
+   "polaroidTilt": -4,
+   "bigTop": 250,
+   "bigSize": 230,
+   "bigColor": "#FFFFFF",
+   "bigAccentLine": -1,
+   "bigAccentColor": "#FFD23F",
+   "bigAnim": "slam",
+   "flash": false,
+   "sprayColor": "#FF4FA3",
+   "barcodeText": "EVIE 2026",
+   "sfx": [
+    {
+     "src": "sfx/trans_flick.wav",
+     "frame": 0,
+     "volume": 0.6
+    },
+    {
+     "src": "sfx/meme_oshibka.wav",
+     "frame": 3,
+     "volume": 0.7
+    },
+    {
+     "src": "sfx/game_hit.wav",
+     "frame": 8,
+     "volume": 0.5
+    }
+   ],
+   "preset": "zine",
+   "id": "paw",
+   "durationInFrames": 48,
+   "mediaSrc": "media/studio01/v2_paw.mp4",
+   "zineLines": [
+    "НЕТ."
+   ],
+   "polaroidNote": "оператор: 1/10",
+   "punch": "Камеру — убрать",
+   "punchAccent": "убрать"
+  },
+  {
+   "typeLabels": true,
+   "mediaType": "video",
+   "mediaPosition": "45% 70%",
+   "cutoutHeight": 1000,
+   "cutoutX": 0,
+   "cutoutAlign": "bottom",
+   "mediaTop": 806,
+   "heroFont": "display",
+   "heroSize": 240,
+   "heroTop": 640,
+   "topBgColor": "#F2EADF",
+   "heroColor": "#E0241B",
+   "bottomStripeColor": "#E0241B",
+   "showStripe": false,
+   "punchTop": 1400,
+   "punchDelay": 66,
+   "punchStyle": "plate",
+   "punchSize": 88,
+   "punchAccentColor": "#FFD23F",
+   "footnoteFrame": 40,
+   "zineColor": "#FF4FA3",
+   "zineShadowColor": "#C2186F",
+   "zineBg": "#2E7BF0",
+   "zineTop": 190,
+   "hearts": true,
+   "polaroid": true,
+   "polaroidTop": 600,
+   "polaroidTilt": 3,
+   "bigTop": 250,
+   "bigSize": 230,
+   "bigColor": "#FFFFFF",
+   "bigAccentLine": -1,
+   "bigAccentColor": "#FFD23F",
+   "bigAnim": "slam",
+   "flash": false,
+   "sprayColor": "#FF4FA3",
+   "barcodeText": "EVIE 2026",
+   "sfx": [
+    {
+     "src": "sfx/trans_whoosh.wav",
+     "frame": 0,
+     "volume": 0.6
+    },
+    {
+     "src": "sfx/toon_run.wav",
+     "frame": 4,
+     "volume": 0.35
+    },
+    {
+     "src": "sfx/meme_shok.wav",
+     "frame": 64,
+     "volume": 0.6
+    },
+    {
+     "src": "sfx/game_hit.wav",
+     "frame": 66,
+     "volume": 0.5
+    }
+   ],
+   "preset": "zine",
+   "id": "walk",
+   "durationInFrames": 94,
+   "mediaSrc": "media/studio01/v2_walk.mp4",
+   "zineLines": [
+    "А ЭТО",
+    "КТО?"
+   ],
+   "polaroidNote": "Эйви: ?/10",
+   "punch": "Собака без кастинга",
+   "punchAccent": "собака"
+  },
+  {
+   "typeLabels": true,
+   "mediaType": "video",
+   "mediaPosition": "50% 40%",
+   "cutoutHeight": 1000,
+   "cutoutX": 0,
+   "cutoutAlign": "bottom",
+   "mediaTop": 806,
+   "heroFont": "display",
+   "heroSize": 240,
+   "heroTop": 640,
+   "topBgColor": "#F2EADF",
+   "heroColor": "#E0241B",
+   "bottomStripeColor": "#E0241B",
+   "showStripe": false,
+   "punchTop": 1280,
+   "punchDelay": 20,
+   "punchStyle": "plate",
+   "punchSize": 88,
+   "punchAccentColor": "#FFD23F",
+   "footnoteFrame": 40,
+   "zineColor": "#E0241B",
+   "zineShadowColor": "#7A0E0A",
+   "zineBg": "#FF4FA3",
+   "zineTop": 190,
+   "hearts": true,
+   "polaroid": true,
+   "polaroidTop": 600,
+   "polaroidTilt": -2,
+   "bigTop": 250,
+   "bigSize": 230,
+   "bigColor": "#FFFFFF",
+   "bigAccentLine": -1,
+   "bigAccentColor": "#FFD23F",
+   "bigAnim": "slam",
+   "flash": false,
+   "sprayColor": "#FF4FA3",
+   "barcodeText": "EVIE 2026",
+   "sfx": [
+    {
+     "src": "sfx/trans_flick.wav",
+     "frame": 0,
+     "volume": 0.6
+    },
+    {
+     "src": "sfx/game_hit.wav",
+     "frame": 4,
+     "volume": 0.7
+    },
+    {
+     "src": "sfx/meme_bass.wav",
+     "frame": 6,
+     "volume": 0.7
+    },
+    {
+     "src": "sfx/toon_pop.wav",
+     "frame": 20,
+     "volume": 0.6
+    },
+    {
+     "src": "sfx/meme_podozrenie.wav",
+     "frame": 40,
+     "volume": 0.45
+    }
+   ],
+   "preset": "zine",
+   "id": "zero",
+   "durationInFrames": 91,
+   "mediaSrc": "media/studio01/v2_judge.mp4",
+   "zineLines": [
+    "0/10"
+   ],
+   "polaroidNote": "итог",
+   "punch": "Подпишись.\nЭто не просьба.",
+   "punchAccent": "подпишись"
+  }
+ ]
+}

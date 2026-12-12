@@ -9,11 +9,12 @@ export const SfxCueSchema = z.object({
 
 export const MemeSceneSchema = z.object({
   id: z.string(),
-  preset: z.enum(['poster', 'zine', 'spray']),
+  preset: z.enum(['poster', 'zine', 'spray', 'full']),
   durationInFrames: z.number().min(15),
   // Background photo/video. Optional: 'poster' can be a pure cream editorial layout.
   mediaSrc: z.string().optional(),
   mediaType: z.enum(['video', 'image']).default('image'),
+  mediaPosition: z.string().default('50% 50%'), // CSS object-position for the cover crop
   // EVIE addition: transparent PNG of the animal, drawn ABOVE the title (text-behind-animal).
   cutoutSrc: z.string().optional(),
   cutoutHeight: z.number().default(1000), // px on the 1920 canvas
@@ -25,6 +26,12 @@ export const MemeSceneSchema = z.object({
   punch: z.string().optional(), // 'poster': serif punchline on a pink spray band
   punchTop: z.number().default(1370),
   punchDelay: z.number().default(26),
+  // 'plate' (default since 2026-12-12, Emil's feedback): big white Inter ExtraBold on a black plate, any preset.
+  // 'spray': the old white serif on a pink spray band ('poster' only).
+  punchStyle: z.enum(['plate', 'spray']).default('plate'),
+  punchSize: z.number().default(74),
+  punchAccent: z.string().optional(), // word(s) inside punch drawn in this highlight colour, e.g. 'близко'
+  punchAccentColor: z.string().default('#FFD23F'),
 
   // Corner micro-labels (kept inside IG/TikTok safe zones)
   typeLabels: z.boolean().default(true), // corner labels type in letter by letter
@@ -56,6 +63,20 @@ export const MemeSceneSchema = z.object({
   zineTop: z.number().default(330),
   stickerText: z.string().optional(), // handwritten note with arrow
   hearts: z.boolean().default(true),
+  polaroid: z.boolean().default(false), // media inside a tilted white instant-photo card
+  polaroidTop: z.number().default(560),
+  polaroidTilt: z.number().default(-3),
+  polaroidNote: z.string().optional(), // handwritten note on the card's bottom margin
+
+  // 'full': full-bleed footage + big condensed type (Typographic Motion)
+  bigLines: z.array(z.string()).optional(),
+  bigTop: z.number().default(250),
+  bigSize: z.number().default(230),
+  bigColor: z.string().default('#FFFFFF'),
+  bigAccentLine: z.number().default(-1), // index of the line drawn in bigAccentColor
+  bigAccentColor: z.string().default('#FFD23F'),
+  bigAnim: z.enum(['slam', 'fly', 'type']).default('slam'),
+  flash: z.boolean().default(false), // white flash on the cut
 
   // 'spray'
   sprayMainLine: z.string().optional(),
@@ -81,7 +102,7 @@ export type MemeScene = z.infer<typeof MemeSceneSchema>;
 export type MemeVideoProps = z.infer<typeof MemeVideoSchema>;
 
 // Demo built from real Evie material (media files live in public/media, not in git).
-export const defaultMemeVideoProps: MemeVideoProps = {
+const defaultInput: z.input<typeof MemeVideoSchema> = {
   fps: 30,
   sfxGain: 1,
   width: 1080,
@@ -174,3 +195,5 @@ export const defaultMemeVideoProps: MemeVideoProps = {
     },
   ],
 };
+
+export const defaultMemeVideoProps: MemeVideoProps = MemeVideoSchema.parse(defaultInput);

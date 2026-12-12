@@ -16,6 +16,7 @@ import {
   ArrowNote,
   Asterisk,
   BarcodeStamp,
+  CaptionPlate,
   CornerLabels,
   Cutout,
   FilmGrainOverlay,
@@ -30,10 +31,10 @@ loadEvieFonts();
 
 const resolve = (src: string) => (src.startsWith('http') ? src : staticFile(src));
 
-const MediaLayer: React.FC<{ src: string; type: 'video' | 'image'; durationInFrames: number }> = ({ src, type, durationInFrames }) => {
+const MediaLayer: React.FC<{ src: string; type: 'video' | 'image'; durationInFrames: number; position?: string; zoom?: number }> = ({ src, type, durationInFrames, position = '50% 50%', zoom = 1.06 }) => {
   const frame = useCurrentFrame();
-  const scale = interpolate(frame, [0, durationInFrames], [1, 1.06], { extrapolateRight: 'clamp' });
-  const style: React.CSSProperties = { width: '100%', height: '100%', objectFit: 'cover' };
+  const scale = interpolate(frame, [0, durationInFrames], [1, zoom], { extrapolateRight: 'clamp' });
+  const style: React.CSSProperties = { width: '100%', height: '100%', objectFit: 'cover', objectPosition: position };
   return (
     <div style={{ width: '100%', height: '100%', overflow: 'hidden', transform: `scale(${scale})`, transformOrigin: 'center center' }}>
       {type === 'video' ? <OffthreadVideo src={resolve(src)} style={style} muted /> : <Img src={resolve(src)} style={style} />}
@@ -87,7 +88,7 @@ const PosterScene: React.FC<{ scene: MemeScene }> = ({ scene }) => {
       {scene.showStripe && <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: '52%', backgroundColor: scene.bottomStripeColor }} />}
       {scene.mediaSrc && (
         <div style={{ position: 'absolute', left: 0, right: 0, top: scene.mediaTop, bottom: 0, clipPath: `inset(${reveal}% 0 0 0)` }}>
-          <MediaLayer src={scene.mediaSrc} type={scene.mediaType} durationInFrames={scene.durationInFrames} />
+          <MediaLayer src={scene.mediaSrc} type={scene.mediaType} durationInFrames={scene.durationInFrames} position={scene.mediaPosition} />
         </div>
       )}
       {/* serif kicker with mask reveal + hand underline */}
@@ -120,7 +121,7 @@ const PosterScene: React.FC<{ scene: MemeScene }> = ({ scene }) => {
           <MediaLayer src={scene.cutoutSrc} type="image" durationInFrames={scene.durationInFrames} />
         </div>
       )}
-      {scene.punch && frame >= scene.punchDelay && (
+      {scene.punch && scene.punchStyle === 'spray' && frame >= scene.punchDelay && (
         <div style={{ position: 'absolute', top: scene.punchTop, left: 0, right: 0, display: 'flex', justifyContent: 'center', zIndex: 24 }}>
           <div style={{ position: 'relative', padding: '6px 34px' }}>
             <SprayBand uid={scene.id} delay={scene.punchDelay} />
@@ -148,7 +149,8 @@ const ZineScene: React.FC<{ scene: MemeScene }> = ({ scene }) => {
   const lines = scene.zineLines ?? [];
   return (
     <AbsoluteFill style={{ backgroundColor: scene.zineBg }}>
-      {scene.mediaSrc && <MediaLayer src={scene.mediaSrc} type={scene.mediaType} durationInFrames={scene.durationInFrames} />}
+      {scene.mediaSrc && !scene.polaroid && <MediaLayer src={scene.mediaSrc} type={scene.mediaType} durationInFrames={scene.durationInFrames} position={scene.mediaPosition} />}
+      {scene.mediaSrc && scene.polaroid && <Polaroid scene={scene} />}
       <div style={{ position: 'absolute', top: scene.zineTop, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '0 40px', zIndex: 20 }}>
         {lines.map((line, i) => {
           const s = spring({ frame: frame - 2 - i * 7, fps, config: { damping: 10, stiffness: 160 } });
@@ -172,6 +174,69 @@ const ZineScene: React.FC<{ scene: MemeScene }> = ({ scene }) => {
       {scene.stickerText && <ArrowNote text={scene.stickerText} x={640} y={1180} delay={34} />}
       {scene.cutoutSrc && <Cutout src={scene.cutoutSrc} height={scene.cutoutHeight} x={scene.cutoutX} delay={10} />}
       <CornerLabels topLeft={scene.topLeft} topRight={scene.topRight} bottomLeft={scene.bottomLeft} bottomRight={scene.bottomRight} color="#FFFFFF" />
+    </AbsoluteFill>
+  );
+};
+
+/** Media inside a tilted instant-photo card with tape and a handwritten note (style B collage). */
+const Polaroid: React.FC<{ scene: MemeScene }> = ({ scene }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const s = spring({ frame, fps, config: { damping: 13, stiffness: 150 } });
+  const W = 860, H = 960, PAD = 26, FOOT = 120;
+  const tilt = scene.polaroidTilt + (1 - s) * 8;
+  return (
+    <div style={{ position: 'absolute', left: (1080 - W - 2 * PAD) / 2, top: scene.polaroidTop + (1 - s) * 500, width: W + 2 * PAD, height: H + PAD + FOOT, background: '#FFF8EE', boxShadow: '0 30px 60px rgba(0,0,0,0.35)', transform: `rotate(${tilt}deg)`, zIndex: 10 }}>
+      <div style={{ position: 'absolute', left: PAD, top: PAD, width: W, height: H, overflow: 'hidden', background: '#000' }}>
+        <MediaLayer src={scene.mediaSrc!} type={scene.mediaType} durationInFrames={scene.durationInFrames} position={scene.mediaPosition} zoom={1.04} />
+      </div>
+      {/* masking tape */}
+      <div style={{ position: 'absolute', top: -30, left: W / 2 - 90, width: 220, height: 64, background: 'rgba(255,236,170,0.82)', transform: 'rotate(4deg)' }} />
+      {scene.polaroidNote && (
+        <div style={{ position: 'absolute', left: 0, right: 0, bottom: 14, textAlign: 'center', fontFamily: FONTS.hand, fontWeight: 700, fontSize: 70, color: '#111' }}>{scene.polaroidNote}</div>
+      )}
+    </div>
+  );
+};
+
+/** Full-bleed footage + huge condensed type (style C typographic motion). */
+const FullScene: React.FC<{ scene: MemeScene }> = ({ scene }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const lines = scene.bigLines ?? [];
+  const lastHit = Math.max(0, (lines.length - 1) * 6);
+  const shake = frame >= lastHit && frame < lastHit + 6 ? Math.sin(frame * 9) * (lastHit + 6 - frame) * 2.2 : 0;
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#000' }}>
+      <div style={{ position: 'absolute', inset: 0, transform: `translate(${shake}px, ${shake * 0.6}px)` }}>
+        {scene.mediaSrc && <MediaLayer src={scene.mediaSrc} type={scene.mediaType} durationInFrames={scene.durationInFrames} position={scene.mediaPosition} zoom={1.08} />}
+      </div>
+      {/* soft top/bottom shade so type always reads, no blur */}
+      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.0) 38%, rgba(0,0,0,0.0) 62%, rgba(0,0,0,0.45) 100%)' }} />
+      <div style={{ position: 'absolute', top: scene.bigTop, left: 40, right: 40, display: 'flex', flexDirection: 'column', alignItems: 'center', zIndex: 20 }}>
+        {lines.map((ln, i) => {
+          const size = Math.min(scene.bigSize, Math.floor(1000 / (Math.max(2, Array.from(ln).length) * 0.52)));
+          const color = i === scene.bigAccentLine ? scene.bigAccentColor : scene.bigColor;
+          const base: React.CSSProperties = { fontFamily: FONTS.condensed, fontWeight: 700, fontSize: size, lineHeight: 0.98, color, textTransform: 'uppercase', letterSpacing: '0.01em', textShadow: '0 10px 0 rgba(0,0,0,0.35), 0 0 40px rgba(0,0,0,0.45)', whiteSpace: 'nowrap' };
+          if (scene.bigAnim === 'slam') {
+            const p = spring({ frame: frame - i * 6, fps, config: { damping: 12, stiffness: 260 } });
+            return <div key={i} style={{ ...base, transform: `scale(${2.4 - 1.4 * p})`, opacity: Math.min(1, p * 2.5) }}>{ln}</div>;
+          }
+          return (
+            <div key={i} style={{ ...base, display: 'flex' }}>
+              {Array.from(ln).map((ch, j) => {
+                const d = i * 8 + j * (scene.bigAnim === 'type' ? 3 : 2);
+                if (scene.bigAnim === 'type') return <span key={j} style={{ whiteSpace: 'pre', opacity: frame >= d ? 1 : 0 }}>{ch}</span>;
+                const p = spring({ frame: frame - d, fps, config: { damping: 13, stiffness: 190 } });
+                const dir = j % 2 ? 1 : -1;
+                return <span key={j} style={{ display: 'inline-block', whiteSpace: 'pre', transform: `translate(${(1 - p) * 420 * dir}px, ${(1 - p) * -120}px) rotate(${(1 - p) * 40 * dir}deg)`, opacity: Math.min(1, p * 3) }}>{ch}</span>;
+              })}
+            </div>
+          );
+        })}
+      </div>
+      {scene.flash && <AbsoluteFill style={{ backgroundColor: '#FFFFFF', opacity: interpolate(frame, [0, 5], [0.85, 0], { extrapolateRight: 'clamp' }), zIndex: 50 }} />}
+      <CornerLabels topLeft={scene.topLeft} topRight={scene.topRight} color="#FFFFFF" startFrame={4} animate={scene.typeLabels} />
     </AbsoluteFill>
   );
 };
@@ -207,10 +272,13 @@ const SprayScene: React.FC<{ scene: MemeScene }> = ({ scene }) => {
 };
 
 const SceneRenderer: React.FC<{ scene: MemeScene; gain: number }> = ({ scene, gain }) => {
-  const body = scene.preset === 'poster' ? <PosterScene scene={scene} /> : scene.preset === 'zine' ? <ZineScene scene={scene} /> : <SprayScene scene={scene} />;
+  const body = scene.preset === 'poster' ? <PosterScene scene={scene} /> : scene.preset === 'zine' ? <ZineScene scene={scene} /> : scene.preset === 'full' ? <FullScene scene={scene} /> : <SprayScene scene={scene} />;
   return (
     <AbsoluteFill>
       {body}
+      {scene.punch && scene.punchStyle === 'plate' && (
+        <CaptionPlate text={scene.punch} top={scene.punchTop} delay={scene.punchDelay} size={scene.punchSize} accent={scene.punchAccent} accentColor={scene.punchAccentColor} tilt={scene.preset === 'zine' ? -1.5 : 0} />
+      )}
       {scene.sfx.map((c, i) => (
         <Sequence key={i} from={c.frame} layout="none">
           <Audio src={staticFile(c.src)} volume={c.volume * gain} />

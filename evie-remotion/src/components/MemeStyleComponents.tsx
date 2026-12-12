@@ -229,3 +229,36 @@ export const SprayBand: React.FC<{ color?: string; uid: string; delay?: number }
     </svg>
   );
 };
+
+/**
+ * Readable caption plate (Emil, 2026-12-12: "нижний текст не розовый, крупнее, читаемый").
+ * Big white Inter ExtraBold on a solid near-black plate; pops in with a short spring.
+ * Words listed in `accent` are drawn in the accent colour (one key word per line max).
+ */
+export const CaptionPlate: React.FC<{
+  text: string; top: number; delay?: number; size?: number; accent?: string; accentColor?: string; tilt?: number;
+}> = ({ text, top, delay = 0, size = 74, accent, accentColor = '#FFD23F', tilt = 0 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const s = spring({ frame: frame - delay, fps, config: { damping: 14, stiffness: 220 } });
+  if (frame < delay) return null;
+  const accents = (accent ?? '').toLowerCase().split('|').filter(Boolean);
+  const lines = text.split('\n');
+  // auto-fit: keep every plate inside ~940 px (Inter ExtraBold ~0.6 em per glyph)
+  const longest = Math.max(...lines.map((l) => Array.from(l).length));
+  size = Math.min(size, Math.floor(830 / (longest * 0.58)));
+  return (
+    <div style={{ position: 'absolute', top, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, zIndex: 40, transform: `translateY(${(1 - s) * 40}px) scale(${0.9 + 0.1 * s}) rotate(${tilt}deg)`, opacity: Math.min(1, s * 2) }}>
+      {lines.map((ln, i) => (
+        <div key={i} style={{ background: '#111111', borderRadius: 18, padding: `${Math.round(size * 0.16)}px ${Math.round(size * 0.4)}px ${Math.round(size * 0.2)}px`, boxShadow: '0 10px 30px rgba(0,0,0,0.35)', maxWidth: 940 }}>
+          <span style={{ fontFamily: FONTS.caption, fontWeight: 800, fontSize: size, lineHeight: 1.08, color: '#FFFFFF', letterSpacing: '-0.01em', whiteSpace: 'nowrap' }}>
+            {ln.split(/(\s+)/).map((w, j) => {
+              const clean = w.toLowerCase().replace(/[.,!?…:;«»"]/g, '');
+              return <span key={j} style={{ color: clean && accents.includes(clean) ? accentColor : '#FFFFFF' }}>{w}</span>;
+            })}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+};

@@ -10,6 +10,8 @@ export const FONTS = {
   serifItalic: 'Playfair Display Italic',
   hand: 'Caveat',
   label: 'Montserrat',
+  caption: 'Inter',
+  condensed: 'Oswald',
 } as const;
 
 const files: [string, string, FontFaceDescriptors?][] = [
@@ -20,6 +22,9 @@ const files: [string, string, FontFaceDescriptors?][] = [
   [FONTS.serifItalic, 'fonts/PlayfairDisplay-Italic.ttf', { weight: '400 900' }],
   [FONTS.hand, 'fonts/Caveat.ttf', { weight: '400 700' }],
   [FONTS.label, 'fonts/Montserrat.ttf', { weight: '100 900' }],
+  [FONTS.caption, 'fonts/Inter-ExtraBold.otf', { weight: '800' }],
+  [FONTS.caption, 'fonts/Inter-Black.otf', { weight: '900' }],
+  [FONTS.condensed, 'fonts/Oswald.ttf', { weight: '200 700' }],
 ];
 
 let loaded = false;
