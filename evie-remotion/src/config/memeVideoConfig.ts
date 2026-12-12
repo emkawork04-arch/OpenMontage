@@ -1,0 +1,161 @@
+import { z } from 'zod';
+
+// One sound cue inside a scene: file in public/sfx, frame offset from scene start.
+export const SfxCueSchema = z.object({
+  src: z.string(),
+  frame: z.number().min(0),
+  volume: z.number().min(0).max(2).default(0.8),
+});
+
+export const MemeSceneSchema = z.object({
+  id: z.string(),
+  preset: z.enum(['poster', 'zine', 'spray']),
+  durationInFrames: z.number().min(15),
+  // Background photo/video. Optional: 'poster' can be a pure cream editorial layout.
+  mediaSrc: z.string().optional(),
+  mediaType: z.enum(['video', 'image']).default('image'),
+  // EVIE addition: transparent PNG of the animal, drawn ABOVE the title (text-behind-animal).
+  cutoutSrc: z.string().optional(),
+  cutoutHeight: z.number().default(1000), // px on the 1920 canvas
+  cutoutX: z.number().default(0), // horizontal offset from centre, px
+
+  // Corner micro-labels (kept inside IG/TikTok safe zones)
+  topLeft: z.string().optional(),
+  topRight: z.string().optional(),
+  bottomLeft: z.string().optional(),
+  bottomRight: z.string().optional(),
+
+  // 'poster'
+  heroTitle: z.string().optional(),
+  heroFont: z.enum(['display', 'rounded']).default('display'),
+  heroSize: z.number().default(250),
+  heroTop: z.number().default(640), // px from top
+  kicker: z.string().optional(), // serif line above the title
+  footnote: z.string().optional(), // red serif joke, e.g. "*почти"
+  subLeft: z.string().optional(),
+  subRight: z.string().optional(),
+  topBgColor: z.string().default('#F2EADF'),
+  heroColor: z.string().default('#E0241B'),
+  bottomStripeColor: z.string().default('#E0241B'),
+  showStripe: z.boolean().default(false),
+
+  // 'zine'
+  zineLines: z.array(z.string()).optional(),
+  zineColor: z.string().default('#FF4FA3'),
+  zineShadowColor: z.string().default('#C2186F'),
+  zineBg: z.string().default('#2E7BF0'),
+  zineTop: z.number().default(330),
+  stickerText: z.string().optional(), // handwritten note with arrow
+  hearts: z.boolean().default(true),
+
+  // 'spray'
+  sprayMainLine: z.string().optional(),
+  sprayStrikeLine: z.string().optional(),
+  spraySubLine: z.string().optional(),
+  sprayColor: z.string().default('#FF4FA3'),
+  barcodeText: z.string().default('10 20 30 40 50'),
+  barcodeCaption: z.string().optional(),
+
+  sfx: z.array(SfxCueSchema).default([]),
+});
+
+export const MemeVideoSchema = z.object({
+  fps: z.number().default(30),
+  width: z.number().default(1080),
+  height: z.number().default(1920),
+  scenes: z.array(MemeSceneSchema),
+});
+
+export type MemeScene = z.infer<typeof MemeSceneSchema>;
+export type MemeVideoProps = z.infer<typeof MemeVideoSchema>;
+
+// Demo built from real Evie material (media files live in public/media, not in git).
+export const defaultMemeVideoProps: MemeVideoProps = {
+  fps: 30,
+  width: 1080,
+  height: 1920,
+  scenes: [
+    {
+      id: 'scene-1',
+      preset: 'poster',
+      durationInFrames: 105,
+      mediaType: 'image',
+      cutoutSrc: 'media/evie_grin.png',
+      cutoutHeight: 980,
+      cutoutX: 20,
+      topLeft: 'EVIE STUDIO',
+      topRight: 'ISSUE Nº 01',
+      heroTitle: 'ЭЙВИ',
+      heroFont: 'display',
+      heroSize: 250,
+      heroTop: 820,
+      kicker: 'хорошая девочка*',
+      footnote: '*почти',
+      subLeft: 'ТБИЛИСИ',
+      subRight: 'ЗИМА 2026',
+      topBgColor: '#F2EADF',
+      heroColor: '#E0241B',
+      bottomStripeColor: '#E0241B',
+      showStripe: false,
+      zineColor: '#FF4FA3', zineShadowColor: '#C2186F', zineBg: '#2E7BF0', zineTop: 330, hearts: true,
+      sprayColor: '#FF4FA3', barcodeText: '10 20 30 40 50',
+      sfx: [
+        { src: 'sfx/trans_whoosh.wav', frame: 0, volume: 0.5 },
+        { src: 'sfx/game_hit.wav', frame: 8, volume: 0.35 },
+        { src: 'sfx/tech_keyboard.wav', frame: 30, volume: 0.3 },
+        { src: 'sfx/meme_ok.wav', frame: 66, volume: 0.8 },
+      ],
+    },
+    {
+      id: 'scene-2',
+      preset: 'zine',
+      durationInFrames: 105,
+      mediaSrc: 'media/evie_stare.mp4',
+      mediaType: 'video',
+      cutoutHeight: 1000, cutoutX: 0,
+      topLeft: 'LIVE',
+      topRight: '00:03',
+      zineLines: ['ВОТ ТАКАЯ', 'ПРИНЦЕССА'],
+      zineColor: '#FF4FA3',
+      zineShadowColor: '#C2186F',
+      zineBg: '#2E7BF0',
+      zineTop: 190,
+      stickerText: 'это я',
+      hearts: true,
+      heroFont: 'display', heroSize: 250, heroTop: 640, topBgColor: '#F2EADF', heroColor: '#E0241B', bottomStripeColor: '#E0241B', showStripe: false,
+      sprayColor: '#FF4FA3', barcodeText: '10 20 30 40 50',
+      sfx: [
+        { src: 'sfx/trans_flick.wav', frame: 0, volume: 0.7 },
+        { src: 'sfx/toon_pop.wav', frame: 4, volume: 0.7 },
+        { src: 'sfx/toon_pop.wav', frame: 11, volume: 0.7 },
+        { src: 'sfx/toon_blink.wav', frame: 40, volume: 0.9 },
+      ],
+    },
+    {
+      id: 'scene-3',
+      preset: 'spray',
+      durationInFrames: 120,
+      mediaSrc: 'media/sky_meadow.jpg',
+      mediaType: 'image',
+      cutoutSrc: 'media/evie_smug.png',
+      cutoutHeight: 860,
+      cutoutX: -150,
+      sprayMainLine: 'не',
+      sprayStrikeLine: 'грусти',
+      spraySubLine: 'всё равно покормят',
+      sprayColor: '#FF4FA3',
+      barcodeCaption: 'life goes on',
+      barcodeText: 'EVIE 2026',
+      bottomLeft: 'EVIE STUDIO',
+      bottomRight: 'NO STRESS',
+      heroFont: 'display', heroSize: 250, heroTop: 640, topBgColor: '#F2EADF', heroColor: '#E0241B', bottomStripeColor: '#E0241B', showStripe: false,
+      zineColor: '#FF4FA3', zineShadowColor: '#C2186F', zineBg: '#2E7BF0', zineTop: 330, hearts: true,
+      sfx: [
+        { src: 'sfx/trans_whoosh.wav', frame: 0, volume: 0.5 },
+        { src: 'sfx/trans_flick.wav', frame: 14, volume: 0.8 },
+        { src: 'sfx/meme_bass.wav', frame: 30, volume: 0.8 },
+        { src: 'sfx/meme_yeey.wav', frame: 70, volume: 0.7 },
+      ],
+    },
+  ],
+};

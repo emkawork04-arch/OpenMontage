@@ -1,0 +1,5 @@
+node_modules/
+out/
+# personal media and SFX pack live in /mnt/project-files, not in the public repo
+public/media/
+public/sfx/
